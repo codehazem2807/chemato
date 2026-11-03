@@ -48,7 +48,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" />
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"كيماتو","url":"https://chemato.vercel.app","inLanguage":"ar-EG"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"كيماتو","url":"https://chemato.vercel.app","inLanguage":"ar-EG","potentialAction":{"@type":"SearchAction","target":"https://chemato.vercel.app/all-products.html?search={search_term_string}","query-input":"required name=search_term_string"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"ما البيانات التي أضيفها إلى طلب شراء مادة كيميائية؟","acceptedAnswer":{"@type":"Answer","text":"اذكر الاسم الكيميائي ورقم CAS أو الصيغة إن توفرا، والدرجة أو النقاء، والكمية، ونوع العبوة، ومكان وموعد التسليم. أضف متطلبات المستندات الفنية إذا كانت لازمة."}},{"@type":"Question","name":"كيف أقارن عروض موردي المواد الكيميائية؟","acceptedAnswer":{"@type":"Answer","text":"قارن العروض على مواصفة وكمية موحدتين، ثم راجع الحد الأدنى للطلب والعبوة ومكان التسليم ومدة التوريد وشروط السداد والمستندات الفنية."}},{"@type":"Question","name":"ماذا أفعل إذا لم أعرف رقم CAS؟","acceptedAnswer":{"@type":"Answer","text":"ابدأ بالاسم الشائع أو التجاري والصيغة والاستخدام المقصود، واطلب تأكيد الهوية الكيميائية ورقم CAS من المورد قبل اعتماد العرض."}}]}</script>
 
 <style>
@@ -1052,9 +1052,563 @@ input,select,textarea{font-family:inherit;font-size:16px;max-width:100%}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important}}
 </style>
-<link rel="stylesheet" href="/chemato-core.css?v=9" />
+<link rel="stylesheet" href="/chemato-core.css?v=11" />
+<style>
+.home-page .navbar {
+    margin: 0 !important;
+}
+
+.home-page .navbar-inner {
+    gap: clamp(12px, 2vw, 24px);
+    padding-inline: clamp(16px, 3vw, 32px);
+}
+
+.home-page .navbar {
+    background: rgba(17, 43, 53, 0.97) !important;
+    box-shadow: 0 8px 28px rgba(13, 33, 40, 0.16) !important;
+}
+
+.home-page .nav-links a,
+.home-page .nav-links .dropdown-btn {
+    transition: color var(--t-fast), background-color var(--t-fast);
+}
+
+.home-page .logo {
+    flex-shrink: 0;
+}
+
+.home-page .main-container {
+    max-width: 1280px;
+    padding: 22px 28px 100px;
+}
+
+.home-page .hero {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: clamp(28px, 4vw, 60px);
+    min-height: 0;
+    padding: clamp(32px, 3.5vw, 46px);
+    border-radius: 28px !important;
+    background:
+        radial-gradient(ellipse at 2% 100%, rgba(196, 151, 104, 0.17), transparent 38%),
+        radial-gradient(ellipse at 100% 0%, rgba(109, 158, 151, 0.16), transparent 42%),
+        linear-gradient(118deg, #142d36 0%, #1c3e47 56%, #315c60 100%);
+}
+
+.home-page .hero::before {
+    background-image:
+        radial-gradient(ellipse at 14% 18%, rgba(255, 255, 255, 0.07), transparent 26%),
+        radial-gradient(ellipse at 76% 92%, rgba(217, 180, 139, 0.08), transparent 32%);
+    background-size: auto;
+}
+
+.home-page .hero::after {
+    opacity: 0.1;
+}
+
+.home-page .hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.home-page .hero-badge {
+    margin-bottom: 20px;
+}
+
+.home-page .hero h1 {
+    max-width: 660px;
+    font-size: clamp(1.9rem, 2.9vw, 2.7rem);
+    line-height: 1.22;
+    margin-bottom: 12px;
+}
+
+.home-page .hero p.subtitle {
+    max-width: 620px;
+    margin: 0 0 24px;
+    line-height: 1.9;
+}
+
+.home-page .hero-media {
+    align-self: center;
+    width: 100%;
+    aspect-ratio: 1.5;
+    min-height: 0;
+    max-height: 350px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.42);
+    box-shadow: 0 24px 54px rgba(4, 18, 22, 0.28);
+}
+
+.home-page .hero-media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(10, 31, 39, 0.08), transparent 42%);
+    pointer-events: none;
+}
+
+.home-page .hero-media img {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transform: scale(2.1);
+    transform-origin: right center;
+    transition: transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.home-page .hero-media:hover img {
+    transform: scale(2.14);
+}
+
+.home-page .stats-wrapper {
+    max-width: 620px;
+    margin-bottom: 22px;
+}
+
+.home-page .stats {
+    padding: 8px 14px;
+}
+
+.home-page .stat-item {
+    padding: 4px 6px;
+}
+
+.home-page .hero-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 4px;
+}
+
+.home-page .hero-buttons .btn {
+    min-height: 46px;
+    padding: 10px 12px;
+    font-size: 0.84rem;
+    white-space: normal;
+    line-height: 1.4;
+}
+
+.home-page #buyerBtn {
+    background: linear-gradient(125deg, #c17a4c, #a6633d) !important;
+}
+
+.home-page #supplierBtn {
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.home-page .share-buttons {
+    justify-content: flex-start;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.home-page .share-btn {
+    border-color: rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.home-page .search-container {
+    max-width: 980px;
+    margin: 10px auto 42px;
+    padding: 0 18px;
+}
+
+.home-page .search-modes {
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.home-page .search-mode-btn {
+    min-height: 38px;
+    padding-inline: 16px;
+}
+
+.home-page .search-wrapper {
+    min-height: 70px;
+    padding: 8px;
+    border-radius: 20px;
+}
+
+.home-page .search-wrapper input {
+    padding-inline: 12px;
+}
+
+.home-page .search-btn {
+    min-height: 52px;
+    padding-inline: 28px;
+    border-radius: 14px;
+}
+
+.home-page .category-section {
+    margin-top: 8px;
+}
+
+.home-page .category-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 14px;
+    margin-block: 20px 34px;
+}
+
+.home-page .category-card {
+    min-height: 142px;
+    padding: 20px 14px;
+    border-radius: 18px !important;
+    box-shadow: 0 4px 14px rgba(24, 47, 55, 0.045);
+}
+
+.home-page .category-card .cat-icon {
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-inline: auto;
+    margin-bottom: 10px;
+    border-radius: 16px;
+    background: linear-gradient(145deg, var(--c-surface-2), var(--c-primary-50));
+    box-shadow: inset 0 0 0 1px rgba(32, 63, 71, 0.05);
+    transition: transform var(--t-base), background var(--t-base);
+}
+
+.home-page .category-card .cat-name,
+.home-page .category-card .cat-count {
+    display: block;
+}
+
+.home-page .category-card .cat-name {
+    line-height: 1.45;
+}
+
+.home-page .category-card .cat-count {
+    margin-top: 5px;
+}
+
+.home-page .category-card:hover .cat-icon {
+    transform: translateY(-2px) scale(1.05);
+}
+
+.home-page .section-header {
+    margin-block: 44px 20px;
+}
+
+.home-page .section-header h2 {
+    font-size: clamp(1.1rem, 2vw, 1.4rem);
+    padding-right: 14px;
+}
+
+.home-page .grid {
+    gap: 20px;
+}
+
+.home-page .card {
+    border-radius: 18px !important;
+    box-shadow: 0 5px 18px rgba(24, 47, 55, 0.065) !important;
+    transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+}
+
+.home-page .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 32px rgba(24, 47, 55, 0.12) !important;
+}
+
+.home-page .card-media {
+    aspect-ratio: 1.55;
+}
+
+.home-page .card-img {
+    transition: transform 350ms ease;
+}
+
+.home-page .card:hover .card-img {
+    transform: scale(1.04);
+}
+
+.home-page .card-body {
+    padding: 18px;
+    gap: 8px;
+}
+
+.home-page .card-title {
+    font-size: 1rem;
+    line-height: 1.55;
+}
+
+.home-page .card-actions {
+    gap: 8px;
+    padding-top: 12px;
+}
+
+.home-page .btn-card {
+    min-height: 42px;
+    border-radius: 10px;
+}
+
+.home-page .featured-section,
+.home-page .trending-section,
+.home-page .quotes-section {
+    margin-block: 34px;
+    padding: clamp(16px, 2vw, 26px);
+    border: 1px solid var(--c-border);
+}
+
+.home-page .procurement-guide {
+    margin-top: 60px;
+    padding-block: 36px;
+}
+
+.home-page .procurement-guide-item {
+    border-radius: 16px;
+    padding: 22px;
+}
+
+.home-page .procurement-guide-faq details {
+    padding-block: 16px;
+}
+
+.home-page .procurement-guide-faq summary {
+    min-height: 32px;
+}
+
+.home-page .footer {
+    margin-top: 30px;
+}
+
+@media (min-width: 1200px) {
+    .home-page .main-container {
+        max-width: 1360px;
+    }
+
+    .home-page .hero {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 1024px) {
+    .home-page .category-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 900px) {
+    .home-page .hero {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 22px;
+        padding: clamp(24px, 4vw, 36px);
+    }
+
+    .home-page .hero-content {
+        text-align: center;
+    }
+
+    .home-page .hero h1,
+    .home-page .hero p.subtitle,
+    .home-page .stats-wrapper {
+        margin-inline: auto;
+    }
+
+    .home-page .hero-buttons,
+    .home-page .share-buttons {
+        justify-content: center;
+    }
+
+    .home-page .hero-buttons {
+        max-width: 620px;
+        margin-inline: auto;
+    }
+
+    .home-page .hero-media {
+        width: min(100%, 620px);
+        max-height: 320px;
+    }
+
+    .home-page .hero .stats-wrapper {
+        display: none;
+    }
+}
+
+@media (max-width: 700px) {
+    .home-page .main-container {
+        padding: 16px 18px 76px;
+    }
+
+    .home-page .category-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .home-page .category-card {
+        min-height: 126px;
+        padding: 16px 8px;
+    }
+
+    .home-page .category-card .cat-icon {
+        width: 46px;
+        height: 46px;
+        font-size: 1.5rem;
+        margin-bottom: 8px;
+    }
+
+    .home-page .section-header {
+        margin-block: 34px 14px;
+    }
+
+    .home-page .procurement-guide {
+        margin-top: 42px;
+    }
+}
+
+@media (max-width: 639px) {
+    .home-page .hero {
+        gap: 22px;
+        padding: 28px 20px 22px;
+        border-radius: 22px !important;
+    }
+
+    .home-page .hero .hero-badge {
+        display: inline-flex;
+        margin-bottom: 14px;
+        font-size: 0.7rem;
+    }
+
+    .home-page .hero h1 {
+        font-size: clamp(1.7rem, 7vw, 2.2rem);
+        line-height: 1.38;
+    }
+
+    .home-page .hero p.subtitle {
+        font-size: 0.9rem;
+        line-height: 1.75;
+        margin-bottom: 18px;
+    }
+
+    .home-page .hero .stats-wrapper {
+        display: none;
+    }
+
+    .home-page .hero-buttons {
+        flex-direction: column;
+        align-items: stretch;
+        grid-template-columns: 1fr;
+    }
+
+    .home-page .hero-buttons .btn {
+        width: 100%;
+        min-height: 48px;
+    }
+
+    .home-page .hero-media {
+        min-height: 0;
+        max-height: none;
+        aspect-ratio: 1.65;
+        border-radius: 16px;
+    }
+
+    .home-page .search-container {
+        margin-top: 8px;
+        margin-bottom: 32px;
+        padding-inline: 8px;
+    }
+
+    .home-page .search-wrapper {
+        border-radius: 16px;
+    }
+
+    .home-page .search-btn {
+        border-radius: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .home-page .main-container {
+        padding-inline: 14px;
+    }
+
+    .home-page .category-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .home-page .category-card {
+        min-height: 118px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .home-page .category-card,
+    .home-page .card,
+    .home-page .hero-media img {
+        transition: none;
+    }
+
+    .home-page .category-card:hover .cat-icon,
+    .home-page .hero-media:hover img,
+    .home-page .card:hover,
+    .home-page .card:hover .card-img {
+        transform: none;
+    }
+}
+
+@keyframes heroContentIn {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes heroMediaIn {
+    from { opacity: 0; transform: translateY(14px) scale(0.985); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes heroAmbient {
+    0%, 100% { opacity: 0.72; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.06); }
+}
+
+@keyframes cardArrive {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.home-page .hero::before {
+    animation: heroAmbient 14s ease-in-out infinite;
+}
+
+.home-page .hero-content > * {
+    animation: heroContentIn 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.home-page .hero-content > *:nth-child(2) { animation-delay: 80ms; }
+.home-page .hero-content > *:nth-child(3) { animation-delay: 150ms; }
+.home-page .hero-content > *:nth-child(4) { animation-delay: 220ms; }
+.home-page .hero-content > *:nth-child(5) { animation-delay: 290ms; }
+
+.home-page .hero-media {
+    animation: heroMediaIn 800ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
+}
+
+.home-page .category-card,
+.home-page #productsList > * {
+    animation: cardArrive 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.home-page .category-card:nth-child(2),
+.home-page #productsList > *:nth-child(2) { animation-delay: 50ms; }
+.home-page .category-card:nth-child(3),
+.home-page #productsList > *:nth-child(3) { animation-delay: 100ms; }
+.home-page .category-card:nth-child(4),
+.home-page #productsList > *:nth-child(4) { animation-delay: 150ms; }
+
+@media (prefers-reduced-motion: reduce) {
+    .home-page .hero::before,
+    .home-page .hero-content > *,
+    .home-page .hero-media,
+    .home-page .category-card,
+    .home-page #productsList > * {
+        animation: none;
+    }
+}
+</style>
 </head>
-<body>
+<body class="home-page">
 
 <div id="readingProgress" aria-hidden="true"></div>
 
@@ -1171,8 +1725,8 @@ input,select,textarea{font-family:inherit;font-size:16px;max-width:100%}
 </div>
 
 <div class="hero-buttons" id="heroButtons">
-<a href="auth.html?type=buyer" class="btn btn-primary" id="buyerBtn">
-<i class="fas fa-search"></i> تصفح المواد واطلب عرض سعر
+<a href="all-products.html" class="btn btn-primary" id="buyerBtn">
+<i class="fas fa-search"></i> تصفح المواد الكيميائية
 </a>
 <a href="auth.html?type=supplier" class="btn btn-outline" id="supplierBtn">
 <i class="fas fa-truck"></i> أنشئ حساب مورد واعرض منتجاتك
@@ -2312,6 +2866,22 @@ const NotificationsManager = {
                     this.notifications.unshift(n);
                     this.updateBadge();
                     this.render();
+                    window.dispatchEvent(new CustomEvent('chemato:notification', {
+                        detail: {
+                            title: n.title || 'إشعار جديد في كيماتو',
+                            body: n.message || '',
+                            url: n.data?.link || '/',
+                            tag: n.id,
+                            category: ({
+                                new_product: 'products',
+                                new_quote: 'offers',
+                                new_offer: 'offers',
+                                new_message: 'messages',
+                                new_rfq: 'requests',
+                                news: 'news',
+                            })[n.type] || null,
+                        },
+                    }));
 
                     const notifMeta = {
                         'new_product': { icon: '📦', msg: 'منتج جديد' },
@@ -2516,6 +3086,15 @@ const MessagesManager = {
                     this.updateBadge((state.unreadMessages || 0) + 1);
                     const preview = (msg.message || '').substring(0, 60);
                     showToast('💬', 'رسالة جديدة!', preview, 'افتح الرسائل', `messages.html?to=${msg.from_user_id}`, 'info');
+                    window.dispatchEvent(new CustomEvent('chemato:notification', {
+                        detail: {
+                            title: 'رسالة جديدة في كيماتو',
+                            body: preview,
+                            url: `messages.html?to=${encodeURIComponent(msg.from_user_id)}`,
+                            tag: `message-${msg.id}`,
+                            category: 'messages',
+                        },
+                    }));
                     NotificationsManager.playSound();
                 })
                 .subscribe();
@@ -2748,7 +3327,6 @@ const checkUser = async () => {
             state.userProfile = profile || null;
 
             if (supplierBtn) supplierBtn.style.display = 'none';
-            if (buyerBtn) buyerBtn.style.display = 'none';
 
             const name = profile?.company_name || profile?.full_name || 'مستخدم';
             const type = profile?.user_type === 'supplier' ? 'مورد' : 'مشتري';
@@ -4690,7 +5268,16 @@ const init = async () => {
 };
 
 if (supabase) {
-    supabase.auth.onAuthStateChange(async (event) => {
+    supabase.auth.onAuthStateChange(async (event, session) => {
+        if (event === 'SIGNED_IN' && session?.user?.id) {
+            window.ChematoPush?.login(session.user.id).catch((error) => {
+                console.warn('OneSignal sign-in sync failed:', error);
+            });
+        } else if (event === 'SIGNED_OUT') {
+            window.ChematoPush?.logout().catch((error) => {
+                console.warn('OneSignal sign-out sync failed:', error);
+            });
+        }
         if (event === 'SIGNED_IN' || event === 'SIGNED_OUT' || event === 'TOKEN_REFRESHED') {
             await checkUser().catch(() => {});
             loadProducts().catch(() => {});

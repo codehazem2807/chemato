@@ -1430,7 +1430,7 @@ input,select,textarea{font-family:inherit;font-size:16px} /* Prevents iOS zoom *
     }
 }
 </style>
-<link rel="stylesheet" href="/chemato-core.css?v=9" />
+<link rel="stylesheet" href="/chemato-core.css?v=10" />
 </head>
 <body>
 
@@ -3330,6 +3330,15 @@ const setupRealtime = () => {
                 const req = payload.new;
                 if (req.status === 'open') {
                     showToast('📢', 'طلب شراء جديد!', `مطلوب: ${req.product_name}`, 'قدّم عرض', 'all-requests.html', 'success');
+                    window.dispatchEvent(new CustomEvent('chemato:notification', {
+                        detail: {
+                            title: 'طلب شراء جديد',
+                            body: `مطلوب: ${req.product_name}`,
+                            url: 'all-requests.html',
+                            tag: `request-${req.id}`,
+                            category: 'requests',
+                        },
+                    }));
                     loadSection(state.activeSection);
                 }
             })
@@ -3338,12 +3347,30 @@ const setupRealtime = () => {
                 const newStatus = payload.new?.status;
                 if (oldStatus !== newStatus && newStatus === 'accepted') {
                     showToast('🎉', 'مبروك!', 'تم قبول عرضك — ابدأ المحادثة الآن', 'راسل العميل', 'messages.html', 'success');
+                    window.dispatchEvent(new CustomEvent('chemato:notification', {
+                        detail: {
+                            title: 'تم قبول عرضك',
+                            body: 'ابدأ المحادثة مع العميل الآن.',
+                            url: 'messages.html',
+                            tag: `offer-${payload.new.id}`,
+                            category: 'offers',
+                        },
+                    }));
                 }
                 loadSection(state.activeSection);
             })
             .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages', filter: `to_user_id=eq.${state.user?.id}` }, (payload) => {
                 const msg = payload.new;
                 showToast('💬', 'رسالة جديدة!', msg.message?.substring(0, 60) || 'وصلك رسالة', 'افتح الرسائل', 'messages.html', 'info');
+                window.dispatchEvent(new CustomEvent('chemato:notification', {
+                    detail: {
+                        title: 'رسالة جديدة في كيماتو',
+                        body: msg.message?.substring(0, 60) || 'وصلك رسالة',
+                        url: `messages.html?to=${encodeURIComponent(msg.from_user_id)}`,
+                        tag: `message-${msg.id}`,
+                        category: 'messages',
+                    },
+                }));
                 state.stats.unreadMessages = (state.stats.unreadMessages || 0) + 1;
                 updateNavBadges();
                 updateSidebarCounts();

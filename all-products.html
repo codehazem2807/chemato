@@ -47,6 +47,50 @@
       "url": "https://chemato.vercel.app/all-products.html"
     }
     </script>
+    <script>
+        (() => {
+            const categories = {
+                'raw-materials': ['الخامات الكيميائية والصناعية في مصر | كيماتو', 'تصفح الخامات الكيميائية والصناعية المتاحة من الموردين في مصر، وابحث بالاسم أو رقم CAS لمراجعة المواصفات وطلب عرض سعر.'],
+                acids: ['الأحماض الكيميائية في مصر | كيماتو', 'ابحث عن الأحماض الكيميائية من الموردين في مصر، وراجع رقم CAS والدرجة والنقاء ومعلومات التوريد المتاحة.'],
+                solvents: ['المذيبات الكيميائية في مصر | كيماتو', 'تصفح المذيبات الكيميائية المتاحة من الموردين في مصر، وابحث بالاسم أو رقم CAS واطلب تفاصيل التوريد.'],
+                'cleaning-chemicals': ['مواد التنظيف الكيميائية في مصر | كيماتو', 'اكتشف مواد التنظيف الكيميائية من الموردين في مصر، وراجع المواصفات واطلب عرض توريد مناسبًا.'],
+                polymers: ['البوليمرات والراتنجات في مصر | كيماتو', 'ابحث عن البوليمرات والراتنجات الصناعية من الموردين في مصر، وراجع المواصفات المتاحة قبل طلب السعر.'],
+                cosmetics: ['خامات مستحضرات التجميل في مصر | كيماتو', 'تصفح خامات ومكونات مستحضرات التجميل المتاحة من الموردين في مصر، وابحث بالاسم أو رقم CAS.'],
+                'construction-chemicals': ['كيماويات البناء والتشييد في مصر | كيماتو', 'ابحث عن كيماويات البناء والتشييد من الموردين في مصر، وراجع تفاصيل المنتج واطلب عرض سعر.'],
+                'paints-coatings': ['خامات الدهانات والطلاء في مصر | كيماتو', 'تصفح خامات الدهانات والطلاء من الموردين في مصر، وابحث عن المواد الكيميائية حسب الاسم أو رقم CAS.'],
+                agrochemicals: ['المواد الكيميائية الزراعية في مصر | كيماتو', 'ابحث عن المواد الكيميائية الزراعية من الموردين في مصر، وتحقق من المواصفات والتوريد مباشرة.'],
+                'pharmaceutical-chemicals': ['الخامات الكيميائية الدوائية في مصر | كيماتو', 'تصفح الخامات الكيميائية الدوائية من الموردين في مصر، وراجع درجة المادة ومواصفاتها المتاحة.'],
+            };
+            const params = new URLSearchParams(window.location.search);
+            const routeSlug = window.location.pathname.match(/^\/chemicals\/([a-z-]+)\/?$/)?.[1];
+            const slug = routeSlug || params.get('categorySlug');
+            const category = categories[slug];
+            if (!category) return;
+
+            const canonical = `https://chemato.vercel.app/chemicals/${slug}`;
+            document.title = category[0];
+            document.querySelector('meta[name="description"]')?.setAttribute('content', category[1]);
+            document.querySelector('meta[property="og:title"]')?.setAttribute('content', category[0]);
+            document.querySelector('meta[property="og:description"]')?.setAttribute('content', category[1]);
+            document.querySelector('meta[property="og:url"]')?.setAttribute('content', canonical);
+            document.querySelector('meta[name="twitter:title"]')?.setAttribute('content', category[0]);
+            document.querySelector('meta[name="twitter:description"]')?.setAttribute('content', category[1]);
+            document.querySelector('link[rel="canonical"]')?.setAttribute('href', canonical);
+
+            const schema = document.querySelector('script[type="application/ld+json"]');
+            if (schema) {
+                try {
+                    const data = JSON.parse(schema.textContent);
+                    data.name = category[0];
+                    data.description = category[1];
+                    data.url = canonical;
+                    schema.textContent = JSON.stringify(data);
+                } catch (error) {
+                    console.warn('Category structured data could not be updated:', error);
+                }
+            }
+        })();
+    </script>
 
     <style>
         :root {
@@ -1623,7 +1667,7 @@
             }
         }
     </style>
-<link rel="stylesheet" href="/chemato-core.css?v=9" />
+<link rel="stylesheet" href="/chemato-core.css?v=10" />
 </head>
 <body>
 
@@ -1709,7 +1753,7 @@
                 </h1>
 
                 <p class="subtitle">
-                    ابحث بالاسم أو رقم CAS، واستخدم الفلاتر لمراجعة المواصفات المتاحة. افتح صفحة المنتج للتواصل مع المورد وطلب تفاصيل العرض.
+                    ابحث باسم المادة أو رقم CAS، ثم صفِّ النتائج حسب السعر والنقاء والدرجة والتوفر. احفظ عمليات البحث المتكررة للرجوع إليها بسرعة.
                 </p>
 
                 <div class="stats-bar" role="list">
@@ -1754,7 +1798,7 @@
                     <input
                         type="text"
                         id="searchInput"
-                        placeholder="ابحث عن منتج... مثل: صودا كاوية، حمض كبريتيك"
+                        placeholder="اسم المادة أو رقم CAS... مثل: صودا كاوية أو 1310-73-2"
                         autocomplete="off"
                         maxlength="100"
                         aria-label="البحث"
@@ -1771,6 +1815,45 @@
                 <div class="suggestions-box" id="suggestionsBox" role="listbox"></div>
             </div>
         </div>
+        <section class="search-discovery" data-search-tools data-search-scope="products" aria-label="عمليات البحث السريعة">
+            <div class="search-discovery-heading">
+                <div>
+                    <span class="search-discovery-kicker">بحث أسرع</span>
+                    <p>ابدأ ببحث شائع أو احفظ عبارتك للرجوع إليها لاحقًا.</p>
+                </div>
+                <div class="search-discovery-actions">
+                    <button class="search-tool-button search-save-button" type="button" data-search-save disabled>
+                        <i class="fas fa-bookmark" aria-hidden="true"></i> حفظ البحث
+                    </button>
+                    <button class="search-tool-button" type="button" data-search-toggle aria-expanded="false">
+                        <i class="fas fa-history" aria-hidden="true"></i> عملياتي
+                    </button>
+                </div>
+            </div>
+            <div class="search-quick-chips" aria-label="اقتراحات بحث شائعة">
+                <button type="button" data-quick-query="صودا كاوية">صودا كاوية</button>
+                <button type="button" data-quick-query="حمض الكبريتيك">حمض الكبريتيك</button>
+                <button type="button" data-quick-query="إيثانول">إيثانول</button>
+                <button type="button" data-quick-query="أسيتون">أسيتون</button>
+                <button type="button" data-quick-query="كلوريد الكالسيوم">كلوريد الكالسيوم</button>
+            </div>
+            <div class="search-library" data-search-library hidden>
+                <div class="search-library-group">
+                    <div class="search-library-title">
+                        <strong>عمليات البحث الأخيرة</strong>
+                        <button type="button" class="search-library-clear" data-clear-recent>مسح السجل</button>
+                    </div>
+                    <div class="search-library-list" data-search-recent></div>
+                    <p class="search-library-empty" data-recent-empty hidden>ستظهر هنا عمليات البحث التي أجريتها.</p>
+                </div>
+                <div class="search-library-group">
+                    <div class="search-library-title"><strong>عمليات البحث المحفوظة</strong></div>
+                    <div class="search-library-list" data-search-saved></div>
+                    <p class="search-library-empty" data-saved-empty>احفظ عبارة بحث لتصل إليها بنقرة واحدة في المرة القادمة.</p>
+                </div>
+            </div>
+            <p class="search-tool-status" data-search-status aria-live="polite"></p>
+        </section>
 
         <!-- FILTERS ROW -->
         <div class="filters-row animate-in" style="animation-delay: 0.15s;">
@@ -2396,7 +2479,8 @@
         };
 
         const applyCategorySlugFromURL = () => {
-            const slug = new URLSearchParams(window.location.search).get('categorySlug');
+            const routeSlug = window.location.pathname.match(/^\/chemicals\/([a-z-]+)\/?$/)?.[1];
+            const slug = routeSlug || new URLSearchParams(window.location.search).get('categorySlug');
             const names = CATEGORY_NAMES_BY_SLUG[slug];
             if (!names) return;
 
@@ -3561,6 +3645,15 @@
                     }, (payload) => {
                         const name = payload.new?.name || 'منتج جديد';
                         showToast('🆕', 'منتج جديد!', `تم إضافة: ${name}`, 'success');
+                        window.dispatchEvent(new CustomEvent('chemato:notification', {
+                            detail: {
+                                title: 'منتج جديد على كيماتو',
+                                body: name,
+                                url: `product-details.html?id=${encodeURIComponent(payload.new.id)}`,
+                                tag: `product-${payload.new.id}`,
+                                category: 'products',
+                            },
+                        }));
                         loadStats();
                     })
                     .subscribe();
@@ -3697,7 +3790,16 @@
             console.log('✅ جاهز');
         };
 
-        supabase.auth.onAuthStateChange(async (event) => {
+        supabase.auth.onAuthStateChange(async (event, session) => {
+            if (event === 'SIGNED_IN' && session?.user?.id) {
+                window.ChematoPush?.login(session.user.id).catch((error) => {
+                    console.warn('OneSignal sign-in sync failed:', error);
+                });
+            } else if (event === 'SIGNED_OUT') {
+                window.ChematoPush?.logout().catch((error) => {
+                    console.warn('OneSignal sign-out sync failed:', error);
+                });
+            }
             if (event === 'SIGNED_IN' || event === 'SIGNED_OUT') {
                 await checkUser();
                 if (state.user) await syncWishlistFromDB();
@@ -3713,6 +3815,7 @@
         }
     </script>
 
+<script src="/chemato-search-tools.js?v=1"></script>
 <script src="/chemato-push-config.js"></script>
 <script src="/chemato-push.js"></script>
 </body>

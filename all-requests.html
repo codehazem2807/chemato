@@ -1427,7 +1427,7 @@
             }
         }
     </style>
-<link rel="stylesheet" href="/chemato-core.css?v=9" />
+<link rel="stylesheet" href="/chemato-core.css?v=10" />
 </head>
 <body>
 
@@ -1500,7 +1500,7 @@
                 </h1>
 
                 <p class="subtitle">
-                    استعرض الطلبات حسب المادة والفئة والكمية، وافتح التفاصيل لمعرفة المتطلبات وإرسال عرض توريد مناسب.
+                    ابحث باسم المادة أو رقم CAS، ثم صفِّ الطلبات حسب الفئة والميزانية والمدينة والموعد النهائي. احفظ عمليات البحث المتكررة لمتابعتها بسهولة.
                 </p>
 
                 <div class="header-cta">
@@ -1555,7 +1555,7 @@
                     <input
                         type="text"
                         id="searchInput"
-                        placeholder="ابحث عن مادة مطلوبة... مثل: صودا كاوية، حمض كبريتيك"
+                        placeholder="اسم المادة أو رقم CAS... مثل: صودا كاوية أو 1310-73-2"
                         autocomplete="off"
                         maxlength="100"
                         aria-label="البحث"
@@ -1572,6 +1572,45 @@
                 <div class="suggestions-box" id="suggestionsBox" role="listbox"></div>
             </div>
         </div>
+        <section class="search-discovery" data-search-tools data-search-scope="requests" aria-label="عمليات البحث السريعة">
+            <div class="search-discovery-heading">
+                <div>
+                    <span class="search-discovery-kicker">بحث أسرع</span>
+                    <p>ابدأ ببحث شائع أو احفظ عبارتك للرجوع إليها لاحقًا.</p>
+                </div>
+                <div class="search-discovery-actions">
+                    <button class="search-tool-button search-save-button" type="button" data-search-save disabled>
+                        <i class="fas fa-bookmark" aria-hidden="true"></i> حفظ البحث
+                    </button>
+                    <button class="search-tool-button" type="button" data-search-toggle aria-expanded="false">
+                        <i class="fas fa-history" aria-hidden="true"></i> عملياتي
+                    </button>
+                </div>
+            </div>
+            <div class="search-quick-chips" aria-label="اقتراحات بحث شائعة">
+                <button type="button" data-quick-query="صودا كاوية">صودا كاوية</button>
+                <button type="button" data-quick-query="حمض الكبريتيك">حمض الكبريتيك</button>
+                <button type="button" data-quick-query="إيثانول">إيثانول</button>
+                <button type="button" data-quick-query="أسيتون">أسيتون</button>
+                <button type="button" data-quick-query="كلوريد الكالسيوم">كلوريد الكالسيوم</button>
+            </div>
+            <div class="search-library" data-search-library hidden>
+                <div class="search-library-group">
+                    <div class="search-library-title">
+                        <strong>عمليات البحث الأخيرة</strong>
+                        <button type="button" class="search-library-clear" data-clear-recent>مسح السجل</button>
+                    </div>
+                    <div class="search-library-list" data-search-recent></div>
+                    <p class="search-library-empty" data-recent-empty hidden>ستظهر هنا عمليات البحث التي أجريتها.</p>
+                </div>
+                <div class="search-library-group">
+                    <div class="search-library-title"><strong>عمليات البحث المحفوظة</strong></div>
+                    <div class="search-library-list" data-search-saved></div>
+                    <p class="search-library-empty" data-saved-empty>احفظ عبارة بحث لتصل إليها بنقرة واحدة في المرة القادمة.</p>
+                </div>
+            </div>
+            <p class="search-tool-status" data-search-status aria-live="polite"></p>
+        </section>
 
         <!-- TABS -->
         <div class="tabs-wrapper animate-in" style="animation-delay: 0.15s;" role="tablist" aria-label="تصفية الطلبات">
@@ -3044,6 +3083,15 @@
                     .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'purchase_requests' }, (payload) => {
                         const name = payload.new?.product_name || 'طلب جديد';
                         showToast('🆕', 'طلب شراء جديد!', `مطلوب: ${name}`, 'عرض الطلب', `request-details.html?id=${payload.new.id}`, 'success');
+                        window.dispatchEvent(new CustomEvent('chemato:notification', {
+                            detail: {
+                                title: 'طلب شراء جديد',
+                                body: `مطلوب: ${name}`,
+                                url: `request-details.html?id=${encodeURIComponent(payload.new.id)}`,
+                                tag: `request-${payload.new.id}`,
+                                category: 'requests',
+                            },
+                        }));
                         loadStats();
                     })
                     .subscribe();
@@ -3126,7 +3174,16 @@
             setInterval(loadStats, 60000);
         };
 
-        supabase.auth.onAuthStateChange(async (event) => {
+        supabase.auth.onAuthStateChange(async (event, session) => {
+            if (event === 'SIGNED_IN' && session?.user?.id) {
+                window.ChematoPush?.login(session.user.id).catch((error) => {
+                    console.warn('OneSignal sign-in sync failed:', error);
+                });
+            } else if (event === 'SIGNED_OUT') {
+                window.ChematoPush?.logout().catch((error) => {
+                    console.warn('OneSignal sign-out sync failed:', error);
+                });
+            }
             if (event === 'SIGNED_IN' || event === 'SIGNED_OUT') {
                 await checkUser();
                 if (state.user) {
@@ -3143,6 +3200,7 @@
         }
     </script>
 
+<script src="/chemato-search-tools.js?v=1"></script>
 <script src="/chemato-push-config.js"></script>
 <script src="/chemato-push.js"></script>
 </body>

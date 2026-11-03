@@ -425,7 +425,7 @@ input,select,textarea{font-family:inherit}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important}}
 </style>
-<link rel="stylesheet" href="/chemato-core.css?v=9" />
+<link rel="stylesheet" href="/chemato-core.css?v=10" />
 </head>
 <body>
 
@@ -1079,9 +1079,15 @@ const loadProduct = async (productId) => {
 };
 
 const updateProductSEO = (product) => {
-    const title = `${product.name || 'منتج كيماوي'} | كيماتو`;
-    const description = (product.description || `تفاصيل ${product.name || 'المنتج'} ومواصفاته والتواصل المباشر مع المورد عبر كيماتو.`)
-        .replace(/\s+/g, ' ').trim().slice(0, 160);
+    const productName = product.name || 'منتج كيماوي';
+    const title = `${productName} | موردون في مصر | كيماتو`;
+    const details = [
+        product.category,
+        product.cas_number ? `رقم CAS ${product.cas_number}` : '',
+        product.description
+    ].filter(Boolean).join(' - ').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+    const description = `${productName}: ${details || 'اطلب مواصفات المنتج وتواصل مع الموردين في مصر عبر كيماتو.'}`
+        .slice(0, 160);
     const canonical = `${window.location.origin}/product-details.html?id=${encodeURIComponent(state.productId)}`;
     const image = product.image_url || (Array.isArray(product.images) ? product.images[0] : '') || `${window.location.origin}/logo.png`;
     const absoluteImage = /^https?:\/\//i.test(image) ? image : new URL(image, window.location.origin).href;
@@ -1100,12 +1106,18 @@ const updateProductSEO = (product) => {
     const structuredData = {
         '@context': 'https://schema.org',
         '@type': 'Product',
-        name: product.name || 'منتج كيماوي',
+        name: productName,
         description,
         category: product.category || 'مواد كيماوية',
         image: absoluteImage,
         url: canonical,
-        ...(product.cas_number ? { sku: product.cas_number } : {}),
+        ...(product.cas_number ? {
+            identifier: {
+                '@type': 'PropertyValue',
+                propertyID: 'CAS Number',
+                value: product.cas_number
+            }
+        } : {}),
         ...(Number(product.price) > 0 ? {
             offers: {
                 '@type': 'Offer',
@@ -1155,7 +1167,6 @@ const renderProduct = () => {
     // Breadcrumb
     document.getElementById('breadcrumbCategory').textContent = p.category || 'المنتجات';
     document.getElementById('breadcrumbProduct').textContent = p.name || 'تفاصيل المنتج';
-    document.title = `${p.name || 'منتج'} | كيماتو`;
 
     // Gallery
     renderGallery(p);
