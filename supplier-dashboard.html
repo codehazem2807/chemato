@@ -26,8 +26,8 @@
    CHEMOTO 4.0 — Design System (Mobile-First)
    ============================================================ */
 :root {
-    --c-primary-50:#edf4f3; --c-primary-100:#d8e7e4; --c-primary-500:#47757a;
-    --c-primary-600:#35636a; --c-primary-700:#294f57; --c-primary-800:#203f47; --c-primary-900:#172f38;
+    --c-primary-50:#edf4f3; --c-primary-100:#d8e7e4; --c-primary-500:#146f7a;
+    --c-primary-600:#35636a; --c-primary-700:#244b7d; --c-primary-800:#203f47; --c-primary-900:#132238;
     --c-accent:#087f70; --c-accent-dark:#06695e; --c-warning:#b5792e; --c-danger:#b54c45;
     --c-whatsapp:#20a86b; --c-purple:#64729b; --c-verified:#397c9c;
     --c-request:#c8793f; --c-request-dark:#a85e32;
@@ -883,7 +883,7 @@ input,select,textarea{font-family:inherit;font-size:16px} /* Prevents iOS zoom *
 .contact-type-whatsapp{background:rgba(37,211,102,0.12);color:var(--c-whatsapp)}
 .contact-type-view{background:rgba(44,122,184,0.12);color:var(--c-primary-600)}
 .contact-type-phone{background:rgba(243,156,18,0.12);color:var(--c-warning)}
-.contact-type-inquiry{background:rgba(139,92,246,0.12);color:var(--c-purple)}
+.contact-type-inquiry{background:rgba(53,101,213,0.12);color:var(--c-purple)}
 .contact-type-request_quote{background:rgba(255,107,53,0.12);color:var(--c-request-dark)}
 
 /* ============================================================
@@ -1399,7 +1399,7 @@ input,select,textarea{font-family:inherit;font-size:16px} /* Prevents iOS zoom *
 .quick-action-card .qa-icon.orange{background:linear-gradient(135deg,rgba(255,107,53,0.15),rgba(255,107,53,0.05));color:var(--c-request-dark)}
 .quick-action-card .qa-icon.green{background:linear-gradient(135deg,rgba(46,204,113,0.15),rgba(46,204,113,0.05));color:var(--c-accent-dark)}
 .quick-action-card .qa-icon.blue{background:linear-gradient(135deg,rgba(44,122,184,0.15),rgba(44,122,184,0.05));color:var(--c-primary-600)}
-.quick-action-card .qa-icon.purple{background:linear-gradient(135deg,rgba(139,92,246,0.15),rgba(139,92,246,0.05));color:var(--c-purple)}
+.quick-action-card .qa-icon.purple{background:linear-gradient(135deg,rgba(53,101,213,0.15),rgba(53,101,213,0.05));color:var(--c-purple)}
 .quick-action-card .qa-title{font-size:0.8rem;font-weight:800;color:var(--c-text);line-height:1.3}
 @media (min-width:640px){.quick-action-card .qa-title{font-size:0.9rem}}
 .quick-action-card .qa-desc{font-size:0.7rem;color:var(--c-text-muted);line-height:1.4}
@@ -1430,7 +1430,7 @@ input,select,textarea{font-family:inherit;font-size:16px} /* Prevents iOS zoom *
     }
 }
 </style>
-<link rel="stylesheet" href="/chemato-core.css?v=10" />
+<link rel="stylesheet" href="/chemato-core.css?v=12" />
 </head>
 <body>
 
@@ -3004,7 +3004,7 @@ const renderContacts = async () => {
                 <div class="stat-icon"><i class="fas fa-eye"></i></div>
                 <div class="stat-content"><div class="stat-label">مشاهدات</div><div class="stat-value">${formatNumber(viewCount)}</div></div>
             </div>
-            <div class="stat-card" style="--stat-color:var(--c-purple);--stat-bg:rgba(139,92,246,0.12);">
+            <div class="stat-card" style="--stat-color:var(--c-purple);--stat-bg:rgba(53,101,213,0.12);">
                 <div class="stat-icon"><i class="fas fa-comment-dots"></i></div>
                 <div class="stat-content"><div class="stat-label">استفسارات</div><div class="stat-value">${formatNumber(inquiryCount)}</div></div>
             </div>
@@ -3126,7 +3126,7 @@ const renderAnalytics = () => {
                     <div class="stat-trend">مشاهدات → تواصلات</div>
                 </div>
             </div>
-            <div class="stat-card" style="--stat-color:var(--c-purple);--stat-bg:rgba(139,92,246,0.12);">
+            <div class="stat-card" style="--stat-color:var(--c-purple);--stat-bg:rgba(53,101,213,0.12);">
                 <div class="stat-icon"><i class="fas fa-percentage"></i></div>
                 <div class="stat-content">
                     <div class="stat-label">معدل قبول العروض</div>
@@ -3330,15 +3330,6 @@ const setupRealtime = () => {
                 const req = payload.new;
                 if (req.status === 'open') {
                     showToast('📢', 'طلب شراء جديد!', `مطلوب: ${req.product_name}`, 'قدّم عرض', 'all-requests.html', 'success');
-                    window.dispatchEvent(new CustomEvent('chemato:notification', {
-                        detail: {
-                            title: 'طلب شراء جديد',
-                            body: `مطلوب: ${req.product_name}`,
-                            url: 'all-requests.html',
-                            tag: `request-${req.id}`,
-                            category: 'requests',
-                        },
-                    }));
                     loadSection(state.activeSection);
                 }
             })
@@ -3347,30 +3338,12 @@ const setupRealtime = () => {
                 const newStatus = payload.new?.status;
                 if (oldStatus !== newStatus && newStatus === 'accepted') {
                     showToast('🎉', 'مبروك!', 'تم قبول عرضك — ابدأ المحادثة الآن', 'راسل العميل', 'messages.html', 'success');
-                    window.dispatchEvent(new CustomEvent('chemato:notification', {
-                        detail: {
-                            title: 'تم قبول عرضك',
-                            body: 'ابدأ المحادثة مع العميل الآن.',
-                            url: 'messages.html',
-                            tag: `offer-${payload.new.id}`,
-                            category: 'offers',
-                        },
-                    }));
                 }
                 loadSection(state.activeSection);
             })
             .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages', filter: `to_user_id=eq.${state.user?.id}` }, (payload) => {
                 const msg = payload.new;
                 showToast('💬', 'رسالة جديدة!', msg.message?.substring(0, 60) || 'وصلك رسالة', 'افتح الرسائل', 'messages.html', 'info');
-                window.dispatchEvent(new CustomEvent('chemato:notification', {
-                    detail: {
-                        title: 'رسالة جديدة في كيماتو',
-                        body: msg.message?.substring(0, 60) || 'وصلك رسالة',
-                        url: `messages.html?to=${encodeURIComponent(msg.from_user_id)}`,
-                        tag: `message-${msg.id}`,
-                        category: 'messages',
-                    },
-                }));
                 state.stats.unreadMessages = (state.stats.unreadMessages || 0) + 1;
                 updateNavBadges();
                 updateSidebarCounts();

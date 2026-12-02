@@ -60,7 +60,7 @@
             --c-warning:     #f39c12;
             --c-danger:      #e74c3c;
             --c-whatsapp:    #25D366;
-            --c-purple:      #8b5cf6;
+            --c-purple:      #3565d5;
             --c-verified:    #1e88e5;
             --c-bg:          #f6f8fb;
             --c-surface:     #ffffff;
@@ -523,13 +523,13 @@
         .featured-main-badge {
             position: absolute;
             top: 14px; right: 14px;
-            background: linear-gradient(135deg, var(--c-purple), #7c3aed);
+            background: linear-gradient(135deg, var(--c-primary-600), var(--c-accent));
             color: #fff;
             padding: 5px 14px;
             border-radius: var(--r-full);
             font-size: 0.68rem;
             font-weight: 800;
-            box-shadow: 0 4px 12px rgba(139, 92, 246, 0.4);
+            box-shadow: 0 4px 12px rgba(53, 101, 213, 0.3);
             display: inline-flex;
             align-items: center;
             gap: 5px;
@@ -1139,7 +1139,7 @@
         :root {
             --c-bg: #f3f6f2; --c-surface: #fff; --c-surface-2: #eaf0eb;
             --c-border: #d9e3dc; --c-text: #172c26; --c-text-muted: #586c63;
-            --c-text-sub: #77887f; --c-verified: #496d8a; --c-purple: #d97839;
+            --c-text-sub: #77887f; --c-verified: #527ded; --c-purple: #32c5bb;
             --r-sm: 6px; --r-md: 8px; --r-lg: 8px; --r-xl: 8px;
         }
         [data-theme="dark"] {
@@ -1161,23 +1161,23 @@
         .hero h1 .highlight { background: none; color: #d8aa7f; -webkit-text-fill-color: currentColor; }
         .hero p.subtitle { margin: 0 0 28px; max-width: 680px; color: rgba(255,255,255,.78); }
         .search-wrapper { max-width: 620px; margin: 0; border: 1px solid rgba(255,255,255,.28); border-radius: 6px; box-shadow: none; }
-        .search-btn { border-radius: 4px; background: #496d8a; }
+        .search-btn { border-radius: 4px; background: #527ded; }
         .filters-section { margin: 0 0 30px; }
         .filters-label, .filters { justify-content: flex-start; text-align: right; }
         .filters-label { color: var(--c-text-muted); }
         .filter-chip { border-radius: 5px; padding: 8px 15px; }
         .filter-chip:hover { transform: none; }
-        .filter-chip.active { background: #496d8a; box-shadow: none; }
+        .filter-chip.active { background: #527ded; box-shadow: none; }
         [data-theme="dark"] .filter-chip.active { background: #426980; }
         .featured-section, [data-theme="dark"] .featured-section { padding: 0; margin-bottom: 38px; border: 0; border-radius: 0; background: transparent; }
-        .featured-header { margin-bottom: 16px; border-right-color: #d97839; }
-        .featured-header i { color: #d97839; animation: none; }
+        .featured-header { margin-bottom: 16px; border-right-color: #32c5bb; }
+        .featured-header i { color: #32c5bb; animation: none; }
         [data-theme="dark"] .featured-header i { color: #f1a16e; }
         .featured-main, .featured-mini, .post-card { border-radius: 7px; }
         .featured-main { border-color: var(--c-border); }
         .featured-main:hover { border-color: var(--c-verified); transform: translateY(-2px); }
         .featured-main-media { aspect-ratio: 1.72 / 1; }
-        .featured-main-badge { border-radius: 4px; background: #172f38; box-shadow: none; }
+        .featured-main-badge { border-radius: 4px; background: #132238; box-shadow: none; }
         .featured-main-body { padding: 22px 24px 24px; }
         .featured-main-category, .post-card-category { border-radius: 4px; }
         .featured-main-title { font-size: 1.45rem; line-height: 1.5; }
@@ -1196,7 +1196,7 @@
         .post-card-excerpt { line-height: 1.8; }
         .post-card-footer { border-top-color: var(--c-border); }
         .read-more { color: var(--c-verified); }
-        .footer { margin-top: 48px; background: #172f38; }
+        .footer { margin-top: 48px; background: #132238; }
         @media (max-width: 900px) { .posts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
         @media (max-width: 640px) {
             .main-container { padding: 16px 14px 40px; }
@@ -1219,7 +1219,7 @@
             .post-card-meta { gap: 8px; font-size: .65rem; padding-top: 5px; }
         }
     </style>
-<link rel="stylesheet" href="/chemato-core.css?v=10" />
+<link rel="stylesheet" href="/chemato-core.css?v=12" />
 </head>
 <body>
 

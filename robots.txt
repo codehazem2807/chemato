@@ -6,7 +6,4 @@ Disallow: /buyer-dashboard.html
 Disallow: /supplier-dashboard.html
 Disallow: /profile.html
 
-Allow: /api/sitemap
-
 Sitemap: https://chemato.vercel.app/sitemap.xml
-Sitemap: https://chemato.vercel.app/api/sitemap

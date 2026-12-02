@@ -25,7 +25,7 @@
     --c-primary-50:#eef6fc; --c-primary-100:#d4e7f5; --c-primary-500:#2c7ab8;
     --c-primary-600:#1d5b8e; --c-primary-700:#144167; --c-primary-800:#0d2e4a; --c-primary-900:#0a2540;
     --c-accent:#2ecc71; --c-accent-dark:#22a95c; --c-warning:#f39c12; --c-danger:#e74c3c;
-    --c-whatsapp:#25D366; --c-purple:#8b5cf6; --c-verified:#1e88e5;
+    --c-whatsapp:#25D366; --c-purple:#3565d5; --c-verified:#1e88e5;
     --c-lab-green:#00A86B; --c-safety-orange:#FF6B35;
     --c-bg:#f6f8fb; --c-surface:#ffffff; --c-surface-2:#f9fbfd; --c-border:#e3eaf2;
     --c-text:#0a1f33; --c-text-muted:#5a6b7e; --c-text-sub:#8595a8;
@@ -198,7 +198,7 @@ input,select,textarea{font-family:inherit}
 .activity-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
 .activity-icon.product{background:rgba(46,204,113,0.12);color:var(--c-accent-dark)}
 .activity-icon.request{background:rgba(243,156,18,0.12);color:var(--c-warning)}
-.activity-icon.offer{background:rgba(139,92,246,0.12);color:var(--c-purple)}
+.activity-icon.offer{background:rgba(53,101,213,0.12);color:var(--c-purple)}
 .activity-icon.message{background:rgba(44,122,184,0.12);color:var(--c-primary-600)}
 .activity-info{flex:1;min-width:0}
 .activity-title{font-size:0.88rem;font-weight:700;color:var(--c-text);margin-bottom:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -288,7 +288,7 @@ input,select,textarea{font-family:inherit}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important}}
 </style>
-<link rel="stylesheet" href="/chemato-core.css?v=10" />
+<link rel="stylesheet" href="/chemato-core.css?v=12" />
 </head>
 <body>
 
@@ -551,12 +551,11 @@ input,select,textarea{font-family:inherit}
 <div class="form-section push-settings">
 <div class="section-header">
 <h3><i class="fas fa-mobile-alt"></i> إشعارات هذا الجهاز</h3>
-<p id="pushStatus" role="status" aria-live="polite">جارٍ التحقق من OneSignal وإشعارات المتصفح المحلية...</p>
+<p id="pushStatus" role="status" aria-live="polite">جارٍ التحقق من حالة الإشعارات...</p>
 </div>
 <button type="button" class="btn btn-primary" id="pushToggleBtn">
 <i class="fas fa-bell"></i> تفعيل إشعارات هذا الجهاز
 </button>
-<p class="notification-help">إشعارات OneSignal قد تصلك خارج المنصة بعد إعداد خدمة الإرسال. الإشعارات المحلية تعمل عندما تكون المنصة مفتوحة على هذا الجهاز.</p>
 </div>
 
 <div style="display:flex;flex-direction:column;gap:12px;">
@@ -1559,11 +1558,17 @@ const renderPushStatus = async () => {
     const button = document.getElementById('pushToggleBtn');
     if (!statusEl || !button) return;
 
+    if (!window.ChematoPush?.configured) {
+        statusEl.textContent = 'إشعارات الخلفية تحتاج إعداد OneSignal على المنصة.';
+        button.disabled = true;
+        button.title = 'يلزم ضبط OneSignal App ID أولاً';
+        return;
+    }
+
     try {
-        const status = await window.ChematoPush?.status();
-        if (!status) throw new Error('Notification service is unavailable');
+        const status = await window.ChematoPush.status();
         if (!status.supported) {
-            statusEl.textContent = 'المتصفح لا يدعم الإشعارات أو أن الاتصال غير آمن. افتح الموقع عبر HTTPS.';
+            statusEl.textContent = 'المتصفح الحالي لا يدعم إشعارات الويب.';
             button.disabled = true;
             return;
         }
@@ -1571,46 +1576,32 @@ const renderPushStatus = async () => {
         button.innerHTML = status.subscribed
             ? '<i class="fas fa-bell-slash"></i> إيقاف إشعارات هذا الجهاز'
             : '<i class="fas fa-bell"></i> تفعيل إشعارات هذا الجهاز';
-        if (status.provider === 'onesignal') {
-            statusEl.textContent = 'OneSignal مفعّل على هذا الجهاز. وصول التنبيهات بالخلفية يعتمد على إعداد خدمة الإرسال.';
-        } else if (status.provider === 'local') {
-            statusEl.textContent = 'الإشعارات المحلية مفعّلة؛ ستظهر عند وصول التنبيهات أثناء استخدام المنصة.';
-        } else if (status.permission === 'denied') {
-            statusEl.textContent = 'الإشعارات محظورة من إعدادات المتصفح. اسمح بها للموقع ثم أعد المحاولة.';
-        } else if (status.onesignalConfigured && !status.onesignalReady) {
-            statusEl.textContent = 'تعذر الاتصال بـ OneSignal. يمكنك تفعيل الإشعارات المحلية كبديل.';
-        } else {
-            statusEl.textContent = 'فعّل الإشعارات المحلية على هذا الجهاز، أو OneSignal للتنبيهات بالخلفية.';
-        }
-    } catch (error) {
-        console.warn('Notification status check failed:', error);
-        statusEl.textContent = 'تعذر التحقق من حالة الإشعارات. حدّث الصفحة ثم حاول مجددًا.';
+        statusEl.textContent = status.subscribed
+            ? 'الإشعارات مفعلة على هذا الجهاز.'
+            : status.permission === 'denied'
+                ? 'الإشعارات محظورة من إعدادات المتصفح. اسمح بها للموقع ثم أعد المحاولة.'
+                : 'فعّلها لتصلك عروضك ورسائلك حتى عندما لا يكون الموقع مفتوحًا.';
+    } catch (e) {
+        statusEl.textContent = 'تعذر الاتصال بخدمة الإشعارات. تحقق من إعداد OneSignal.';
         button.disabled = true;
     }
 };
 
 const savePushEnabled = async (enabled) => {
     state.notifications.pushEnabled = enabled;
-    localStorage.setItem(NOTIF_KEY, JSON.stringify(state.notifications));
-    try {
-        const { error } = await supabase
-            .from('user_notification_preferences')
-            .upsert({
-                user_id: state.user.id,
-                products: state.notifications.products,
-                requests: state.notifications.requests,
-                offers: state.notifications.offers,
-                messages: state.notifications.messages,
-                news: state.notifications.news,
-                push_enabled: enabled,
-                updated_at: new Date().toISOString(),
-            }, { onConflict: 'user_id' });
-        if (error) throw error;
-        return true;
-    } catch (error) {
-        console.warn('Push preference sync failed; kept on this device:', error);
-        return false;
-    }
+    const { error } = await supabase
+        .from('user_notification_preferences')
+        .upsert({
+            user_id: state.user.id,
+            products: state.notifications.products,
+            requests: state.notifications.requests,
+            offers: state.notifications.offers,
+            messages: state.notifications.messages,
+            news: state.notifications.news,
+            push_enabled: enabled,
+            updated_at: new Date().toISOString(),
+        }, { onConflict: 'user_id' });
+    if (error) throw error;
 };
 
 const initNotifications = () => {
@@ -1622,27 +1613,17 @@ const initNotifications = () => {
             const status = await window.ChematoPush.status();
             if (status.subscribed) {
                 await window.ChematoPush.disable();
-                const synced = await savePushEnabled(false);
-                showToast('✅', 'تم الإيقاف', synced
-                    ? 'تم إيقاف إشعارات هذا الجهاز'
-                    : 'تم الإيقاف على هذا الجهاز؛ تعذرت مزامنة التفضيل مع الحساب', 'success');
+                await savePushEnabled(false);
+                showToast('✅', 'تم الإيقاف', 'تم إيقاف إشعارات هذا الجهاز', 'success');
             } else {
-                const result = await window.ChematoPush.enable();
+                await window.ChematoPush.enable();
                 const updatedStatus = await window.ChematoPush.status();
                 if (updatedStatus.subscribed) {
-                    const synced = await savePushEnabled(true);
-                    const channel = result.provider === 'onesignal' ? 'OneSignal' : 'الإشعارات المحلية';
-                    showToast('✅', 'تم التفعيل', synced
-                        ? `تم تفعيل ${channel} على هذا الجهاز`
-                        : `تم تفعيل ${channel} محليًا؛ تعذرت مزامنة التفضيل مع الحساب`, 'success');
-                } else if (updatedStatus.permission === 'denied') {
-                    showToast('⚠️', 'الإشعارات محظورة', 'اسمح بالإشعارات لهذا الموقع من إعدادات المتصفح.', 'warning');
-                } else {
-                    showToast('⚠️', 'تعذر التفعيل', 'لم يتمكن OneSignal أو المتصفح من تفعيل الإشعارات.', 'warning');
+                    await savePushEnabled(true);
+                    showToast('✅', 'تم التفعيل', 'ستصلك إشعارات كيماتو على هذا الجهاز', 'success');
                 }
             }
-        } catch (error) {
-            console.warn('Notification setting could not be changed:', error);
+        } catch (e) {
             showToast('⚠️', 'تعذر تغيير الإعداد', 'تحقق من صلاحية الإشعارات وإعداد الخدمة', 'warning');
         } finally {
             await renderPushStatus();

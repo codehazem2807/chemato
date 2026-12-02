@@ -4,7 +4,7 @@
 
 importScripts('https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js');
 
-const CACHE_VERSION = 'chemato-v10';
+const CACHE_VERSION = 'chemato-v12';
 const STATIC_CACHE = CACHE_VERSION + '-static';
 const DYNAMIC_CACHE = CACHE_VERSION + '-dynamic';
 
@@ -130,20 +130,4 @@ self.addEventListener('message', (event) => {
     if (event.data && event.data.type === 'SKIP_WAITING') {
         self.skipWaiting();
     }
-});
-
-self.addEventListener('notificationclick', (event) => {
-    event.notification.close();
-    const destination = new URL(event.notification.data?.url || '/', self.location.origin);
-    if (destination.origin !== self.location.origin) return;
-
-    event.waitUntil(
-        self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clients) => {
-            const existing = clients.find((client) => new URL(client.url).origin === destination.origin);
-            if (existing) {
-                return existing.navigate(destination.href).then((client) => client?.focus());
-            }
-            return self.clients.openWindow(destination.href);
-        })
-    );
 });

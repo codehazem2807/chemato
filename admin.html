@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>إدارة المنصة | كيماتو</title>
+<meta name="description" content="لوحة داخلية لإدارة حسابات المستخدمين والمنتجات والطلبات ومحتوى منصة كيماتو.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -14,7 +15,7 @@
   --c-primary-50:#eef6fc;--c-primary-100:#d4e7f5;--c-primary-500:#2c7ab8;
   --c-primary-600:#1d5b8e;--c-primary-700:#144167;--c-primary-800:#0d2e4a;--c-primary-900:#0a2540;
   --c-accent:#2ecc71;--c-accent-dark:#22a95c;
-  --c-warning:#f39c12;--c-danger:#e74c3c;--c-purple:#8b5cf6;--c-teal:#14b8a6;
+  --c-warning:#f39c12;--c-danger:#e74c3c;--c-purple:#3565d5;--c-teal:#14b8a6;
   --c-bg:#f6f8fb;--c-surface:#ffffff;--c-surface-2:#f9fbfd;--c-border:#e3eaf2;
   --c-text:#0a1f33;--c-text-muted:#5a6b7e;--c-text-sub:#8595a8;
   --r-sm:8px;--r-md:14px;--r-lg:20px;--r-xl:28px;--r-full:999px;
@@ -54,7 +55,6 @@ input,select,textarea{font-family:inherit}
 
 /* HEADER */
 .admin-header{position:sticky;top:0;z-index:100;background:var(--c-surface);border-bottom:1px solid var(--c-border);height:var(--header-h);display:flex;align-items:center;padding:0 24px;gap:16px;box-shadow:var(--shadow-sm)}
-.admin-header.hidden{display:none}
 .admin-header .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:var(--c-primary-700)}
 .admin-header .logo .logo-icon{width:38px;height:38px;border-radius:var(--r-sm);background:linear-gradient(135deg,var(--c-primary-500),var(--c-primary-700));display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px}
 .admin-header .badge-admin{background:var(--c-danger);color:#fff;padding:4px 12px;border-radius:var(--r-full);font-size:11px;font-weight:700}
@@ -66,7 +66,6 @@ input,select,textarea{font-family:inherit}
 
 /* LAYOUT */
 .admin-layout{display:grid;grid-template-columns:var(--sidebar-w) 1fr;min-height:calc(100vh - var(--header-h))}
-.admin-layout.hidden{display:none}
 .admin-sidebar{background:var(--c-surface);border-left:1px solid var(--c-border);padding:20px 12px;position:sticky;top:var(--header-h);height:calc(100vh - var(--header-h));overflow-y:auto}
 .nav-section{margin-bottom:18px}
 .nav-section-title{font-size:11px;font-weight:700;color:var(--c-text-sub);text-transform:uppercase;letter-spacing:.5px;padding:0 12px;margin-bottom:6px}
@@ -119,7 +118,7 @@ input,select,textarea{font-family:inherit}
 .form-label .hint{font-weight:400;color:var(--c-text-sub);font-size:11px;margin-right:6px}
 .form-input,.form-select,.form-textarea{width:100%;padding:10px 13px;background:var(--c-surface-2);color:var(--c-text);border:1.5px solid var(--c-border);border-radius:var(--r-sm);font-size:13.5px;transition:all .2s}
 .form-input:focus,.form-select:focus,.form-textarea:focus{outline:none;border-color:var(--c-primary-500);background:var(--c-surface);box-shadow:0 0 0 4px rgba(44,122,184,.1)}
-.form-textarea{resize:vertical;min-height:100px;line-height:1.6;white-space:pre-wrap;word-wrap:break-word}
+.form-textarea{resize:vertical;min-height:100px;line-height:1.6}
 .form-check{display:flex;align-items:center;gap:10px;padding:10px 13px;background:var(--c-surface-2);border:1.5px solid var(--c-border);border-radius:var(--r-sm);cursor:pointer}
 .form-check input{width:18px;height:18px;accent-color:var(--c-primary-600);cursor:pointer}
 
@@ -139,18 +138,13 @@ td{padding:11px 12px;border-bottom:1px solid var(--c-border);vertical-align:midd
 tbody tr{transition:background .15s}
 tbody tr:hover{background:var(--c-surface-2)}
 tbody tr:last-child td{border-bottom:none}
-tbody tr.row-selected{background:rgba(44,122,184,.08) !important}
 .td-title{font-weight:600;max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .td-muted{color:var(--c-text-muted);font-size:11.5px}
 .td-mono{font-family:'Courier New',monospace;font-size:11.5px;color:var(--c-text-muted);background:var(--c-surface-2);padding:2px 6px;border-radius:4px}
 .td-actions{display:flex;gap:5px;flex-wrap:wrap}
-
-/* CHECKBOXES */
-.row-checkbox{width:18px;height:18px;accent-color:var(--c-primary-600);cursor:pointer}
-
-/* PRODUCT THUMB */
-.prod-thumb{width:44px;height:44px;border-radius:var(--r-sm);object-fit:cover;background:var(--c-surface-2);border:1px solid var(--c-border)}
-.prod-thumb-placeholder{width:44px;height:44px;border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;background:var(--c-surface-2);border:1px solid var(--c-border);font-size:20px}
+.td-pass{font-family:'Courier New',monospace;font-size:12px;background:rgba(243,156,18,.15);color:#b9770e;padding:3px 8px;border-radius:4px;font-weight:700;cursor:pointer;user-select:all}
+.td-pass.hidden-pass{filter:blur(4px);transition:filter .2s}
+.td-pass.hidden-pass:hover{filter:blur(0)}
 
 /* USER CHIP */
 .user-chip{display:flex;align-items:center;gap:8px}
@@ -166,7 +160,7 @@ tbody tr.row-selected{background:rgba(44,122,184,.08) !important}
 .badge-danger{background:rgba(231,76,60,.15);color:var(--c-danger)}
 .badge-info{background:rgba(44,122,184,.15);color:var(--c-primary-700)}
 .badge-gray{background:rgba(133,149,168,.15);color:var(--c-text-muted)}
-.badge-purple{background:rgba(139,92,246,.15);color:var(--c-purple)}
+.badge-purple{background:rgba(53,101,213,.15);color:var(--c-purple)}
 [data-theme="dark"] .badge-success{color:#4ade80}
 [data-theme="dark"] .badge-warning{color:#fbbf24}
 [data-theme="dark"] .badge-danger{color:#f87171}
@@ -187,7 +181,6 @@ tbody tr.row-selected{background:rgba(44,122,184,.08) !important}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 .modal{background:var(--c-surface);border-radius:var(--r-lg);width:100%;max-width:720px;max-height:90vh;display:flex;flex-direction:column;box-shadow:var(--shadow-lg);animation:modalIn .3s}
 .modal.wide{max-width:960px}
-.modal.extra-wide{max-width:1400px}
 @keyframes modalIn{from{opacity:0;transform:scale(.95) translateY(20px)}to{opacity:1;transform:scale(1) translateY(0)}}
 .modal-header{padding:16px 22px;border-bottom:1px solid var(--c-border);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-shrink:0}
 .modal-title{font-size:17px;font-weight:800;display:flex;align-items:center;gap:10px}
@@ -230,7 +223,7 @@ tbody tr.row-selected{background:rgba(44,122,184,.08) !important}
 .stat-icon.blue{background:rgba(44,122,184,.15);color:var(--c-primary-600)}
 .stat-icon.green{background:rgba(46,204,113,.15);color:var(--c-accent-dark)}
 .stat-icon.orange{background:rgba(243,156,18,.15);color:var(--c-warning)}
-.stat-icon.purple{background:rgba(139,92,246,.15);color:var(--c-purple)}
+.stat-icon.purple{background:rgba(53,101,213,.15);color:var(--c-purple)}
 .stat-icon.red{background:rgba(231,76,60,.15);color:var(--c-danger)}
 .stat-icon.teal{background:rgba(20,184,166,.15);color:var(--c-teal)}
 .stat-info{flex:1;min-width:0}
@@ -241,27 +234,13 @@ tbody tr.row-selected{background:rgba(44,122,184,.08) !important}
 .filters-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:end;padding:14px 18px;background:var(--c-surface);border:1px solid var(--c-border);border-radius:var(--r-md);margin-bottom:14px}
 .filters-bar .form-field{flex:1;min-width:140px}
 
-/* BULK ACTIONS */
-.bulk-bar{background:linear-gradient(135deg,var(--c-primary-500),var(--c-primary-700));color:#fff;padding:12px 18px;border-radius:var(--r-md);margin-bottom:12px;display:none;align-items:center;gap:12px;flex-wrap:wrap;box-shadow:0 4px 12px rgba(44,122,184,.3)}
-.bulk-bar.show{display:flex}
-.bulk-bar .btn{background:rgba(255,255,255,.2);color:#fff;border:none}
-.bulk-bar .btn:hover{background:rgba(255,255,255,.3)}
-.bulk-bar .btn.danger{background:var(--c-danger)}
-
-/* IMAGE PREVIEW */
-.img-preview-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin-top:10px}
-.img-preview-item{position:relative;aspect-ratio:1;border-radius:var(--r-sm);overflow:hidden;border:2px solid var(--c-border);background:var(--c-surface-2)}
-.img-preview-item img{width:100%;height:100%;object-fit:cover}
-.img-preview-item .remove-img{position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;background:rgba(231,76,60,.9);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;cursor:pointer;border:none}
-.img-preview-item .remove-img:hover{background:var(--c-danger)}
-.img-preview-main{max-width:220px;max-height:220px;border-radius:var(--r-md);border:2px solid var(--c-border);object-fit:cover}
-
 /* CHAT */
 .chat-viewer{display:grid;grid-template-columns:300px 1fr;height:72vh;border:1px solid var(--c-border);border-radius:var(--r-md);overflow:hidden;background:var(--c-surface)}
 .chat-sidebar{background:var(--c-surface-2);border-left:1px solid var(--c-border);overflow-y:auto}
 .chat-user-item{padding:12px 14px;border-bottom:1px solid var(--c-border);cursor:pointer;transition:background .15s}
 .chat-user-item:hover{background:var(--c-surface)}
 .chat-user-item.active{background:var(--c-primary-50);border-right:3px solid var(--c-primary-500)}
+[data-theme="dark"] .chat-user-item.active{background:rgba(44,122,184,.15)}
 .chat-user-name{font-weight:700;font-size:12.5px;margin-bottom:2px}
 .chat-user-preview{font-size:11px;color:var(--c-text-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .chat-messages{padding:18px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;background:var(--c-bg)}
@@ -282,44 +261,18 @@ tbody tr.row-selected{background:rgba(44,122,184,.08) !important}
 .user-detail-item .value{font-size:14px;font-weight:600;word-break:break-word}
 .user-detail-item .value.mono{font-family:'Courier New',monospace;font-size:12px}
 .user-detail-item.full{grid-column:1/-1}
+.pass-reveal{position:relative;display:inline-flex;align-items:center;gap:6px}
+.pass-reveal .toggle-eye{width:28px;height:28px;border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;background:var(--c-surface-2);color:var(--c-text-muted);font-size:14px;cursor:pointer}
+.pass-reveal .toggle-eye:hover{color:var(--c-primary-600)}
 
-/* TARGET SELECTOR */
+/* BROADCAST TARGET */
 .target-selector{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}
 .target-option{padding:14px;text-align:center;background:var(--c-surface-2);border:2px solid var(--c-border);border-radius:var(--r-md);cursor:pointer;transition:all .2s}
 .target-option:hover{border-color:var(--c-primary-500)}
 .target-option.active{border-color:var(--c-primary-500);background:var(--c-primary-50)}
+[data-theme="dark"] .target-option.active{background:rgba(44,122,184,.15)}
 .target-option .icon{font-size:24px;display:block;margin-bottom:4px}
 .target-option .label{font-size:12.5px;font-weight:700}
-
-/* INFO BOX */
-.info-box{padding:12px 14px;background:linear-gradient(135deg, rgba(44,122,184,.1), rgba(44,122,184,.04));border:1.5px solid rgba(44,122,184,.25);border-radius:var(--r-sm);font-size:12.5px;line-height:1.7}
-.info-box.green{background:linear-gradient(135deg, rgba(46,204,113,.1), rgba(46,204,113,.04));border-color:rgba(46,204,113,.3)}
-.info-box.warning{background:linear-gradient(135deg, rgba(243,156,18,.1), rgba(243,156,18,.04));border-color:rgba(243,156,18,.3)}
-.info-box.danger{background:linear-gradient(135deg, rgba(231,76,60,.1), rgba(231,76,60,.04));border-color:rgba(231,76,60,.3)}
-
-/* COUNTER BADGE */
-.counter-badge{display:inline-flex;align-items:center;gap:4px;padding:2px 10px;background:var(--c-primary-500);color:#fff;border-radius:var(--r-full);font-size:11px;font-weight:700;margin-right:8px}
-
-/* CSV PREVIEW TABLE */
-#csvPreviewTable{min-width:1800px;font-size:11px}
-#csvPreviewTable th{padding:8px 6px;font-size:10px;min-width:100px}
-#csvPreviewTable td{padding:6px;font-size:11px;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#csvPreviewTable td.wrap{white-space:normal;word-break:break-word;max-width:250px}
-
-/* CSV COLUMN SELECTOR */
-.col-selector{display:flex;flex-wrap:wrap;gap:6px;padding:10px;background:var(--c-surface-2);border:1px solid var(--c-border);border-radius:var(--r-sm);margin-bottom:10px;max-height:130px;overflow-y:auto}
-.col-checkbox{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;background:var(--c-surface);border:1px solid var(--c-border);border-radius:var(--r-full);font-size:11.5px;cursor:pointer;user-select:none}
-.col-checkbox input{width:14px;height:14px;accent-color:var(--c-primary-600)}
-.col-checkbox.checked{background:var(--c-primary-50);border-color:var(--c-primary-500);color:var(--c-primary-700)}
-
-/* MIGRATION PROGRESS */
-.migration-progress{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--c-surface);padding:20px 30px;border-radius:var(--r-md);box-shadow:0 12px 40px rgba(0,0,0,0.3);z-index:9999;min-width:420px;max-width:90%;border:2px solid var(--c-primary-500)}
-.migration-progress .title{font-weight:700;margin-bottom:10px;font-size:14px}
-.migration-progress .bar{background:var(--c-border);height:10px;border-radius:5px;overflow:hidden;margin-bottom:8px}
-.migration-progress .bar-fill{background:linear-gradient(90deg,var(--c-primary-500),var(--c-accent));height:100%;width:0%;transition:width 0.3s;border-radius:5px}
-.migration-progress .text{font-size:12px;color:var(--c-text-muted);font-family:monospace}
-.migration-progress .stats{display:flex;gap:16px;margin-top:8px;font-size:12px}
-.migration-progress .stat{display:flex;align-items:center;gap:4px}
 
 /* RESPONSIVE */
 @media (max-width:1000px){
@@ -340,10 +293,9 @@ tbody tr.row-selected{background:rgba(44,122,184,.08) !important}
   .modal-footer .btn{width:100%;justify-content:center}
   .admin-header{padding:0 14px}
   .admin-header .logo span:not(.logo-icon){display:none}
-  .migration-progress{min-width:auto;width:90%;padding:14px 18px}
 }
 </style>
-<link rel="stylesheet" href="/chemato-core.css?v=10" />
+<link rel="stylesheet" href="/chemato-core.css?v=12" />
 </head>
 <body>
 
@@ -436,7 +388,7 @@ tbody tr.row-selected{background:rgba(44,122,184,.08) !important}
       <div class="page-header">
         <div><h1 class="page-title"><span class="title-icon">📝</span> المقالات</h1><p class="page-subtitle">إدارة مقالات المدونة</p></div>
         <div class="header-actions-bar">
-          <button class="btn btn-outline" onclick="App.exportData('blog_posts')">📥 Excel</button>
+          <button class="btn btn-outline" onclick="App.exportData('blog_posts')">📥 CSV</button>
           <button class="btn btn-primary" onclick="App.openArticleModal()">➕ مقال جديد</button>
         </div>
       </div>
@@ -448,7 +400,7 @@ tbody tr.row-selected{background:rgba(44,122,184,.08) !important}
       <div class="page-header">
         <div><h1 class="page-title"><span class="title-icon">📢</span> شريط الأخبار</h1><p class="page-subtitle">إدارة الأخبار الظاهرة</p></div>
         <div class="header-actions-bar">
-          <button class="btn btn-outline" onclick="App.exportData('ticker_news')">📥 Excel</button>
+          <button class="btn btn-outline" onclick="App.exportData('ticker_news')">📥 CSV</button>
           <button class="btn btn-accent" onclick="App.openTickerModal()">➕ خبر جديد</button>
         </div>
       </div>
@@ -458,83 +410,25 @@ tbody tr.row-selected{background:rgba(44,122,184,.08) !important}
     <!-- PRODUCTS -->
     <section class="admin-section" id="section-products">
       <div class="page-header">
-        <div><h1 class="page-title"><span class="title-icon">📦</span> المنتجات</h1><p class="page-subtitle">إدارة كاملة + استيراد CSV + رفع صور و MSDS</p></div>
-        <div class="header-actions-bar">
-          <button class="btn btn-outline" onclick="App.exportData('products')">📥 تصدير Excel</button>
-          <button class="btn btn-warning" onclick="App.migrateAllImagesToSupabase(event)">🖼️ رفع الصور على Supabase</button>
-          <button class="btn btn-teal" onclick="App.openCsvImportModal()">📤 استيراد CSV</button>
-          <button class="btn btn-accent" onclick="App.openProductCreateModal()">➕ منتج جديد</button>
-        </div>
+        <div><h1 class="page-title"><span class="title-icon">📦</span> المنتجات</h1><p class="page-subtitle">إدارة كاملة لكل المنتجات</p></div>
+        <button class="btn btn-outline" onclick="App.exportData('products')">📥 CSV</button>
       </div>
-
-      <div class="stats-grid" id="productStats"></div>
-
       <div class="filters-bar">
-        <div class="form-field"><label class="form-label">بحث</label>
-          <input type="text" class="form-input" id="prodSearch" placeholder="اسم / CAS / وصف...">
-        </div>
-        <div class="form-field"><label class="form-label">المورد</label>
-          <select class="form-select" id="prodSupplierFilter"><option value="">كل الموردين</option></select>
-        </div>
-        <div class="form-field"><label class="form-label">الفئة</label>
-          <select class="form-select" id="prodCategoryFilter"><option value="">كل الفئات</option></select>
-        </div>
+        <div class="form-field"><label class="form-label">بحث</label><input type="text" class="form-input" id="prodSearch" placeholder="اسم المنتج..."></div>
         <div class="form-field"><label class="form-label">الحالة</label>
-          <select class="form-select" id="prodStatusFilter">
-            <option value="">الكل</option>
-            <option value="active">نشط</option>
-            <option value="hidden">مخفي</option>
-            <option value="sold">مباع</option>
-          </select>
+          <select class="form-select" id="prodStatusFilter"><option value="">الكل</option><option value="active">نشط</option><option value="hidden">مخفي</option><option value="sold">مباع</option></select>
         </div>
-        <div class="form-field"><label class="form-label">مميز</label>
-          <select class="form-select" id="prodFeaturedFilter">
-            <option value="">الكل</option>
-            <option value="true">مميز</option>
-            <option value="false">عادي</option>
-          </select>
-        </div>
-        <div class="form-field"><label class="form-label">مخزون</label>
-          <select class="form-select" id="prodStockFilter">
-            <option value="">الكل</option>
-            <option value="available">متوفر</option>
-            <option value="limited">محدود</option>
-            <option value="out_of_stock">غير متوفر</option>
-            <option value="discontinued">متوقف</option>
-          </select>
-        </div>
-        <div class="form-field" style="display:flex; align-items:flex-end">
-          <button class="btn btn-outline btn-sm" onclick="App.resetProductFilters()">🔄 مسح الفلاتر</button>
+        <div class="form-field"><label class="form-label">التمييز</label>
+          <select class="form-select" id="prodFeaturedFilter"><option value="">الكل</option><option value="true">مميز</option><option value="false">عادي</option></select>
         </div>
       </div>
-
-      <div class="bulk-bar" id="bulkActionsBar">
-        <strong>✓ <span id="selectedCount">0</span> منتج محدد</strong>
-        <div style="flex:1"></div>
-        <button class="btn btn-sm" onclick="App.bulkChangeStatus('active')">✅ تفعيل</button>
-        <button class="btn btn-sm" onclick="App.bulkChangeStatus('hidden')">🙈 إخفاء</button>
-        <button class="btn btn-sm" onclick="App.bulkChangeStatus('sold')">💰 بيع</button>
-        <button class="btn btn-sm" onclick="App.bulkFeature(true)">⭐ تمييز</button>
-        <button class="btn btn-sm" onclick="App.bulkFeature(false)">☆ إلغاء التمييز</button>
-        <button class="btn btn-sm danger" onclick="App.bulkDelete()">🗑️ حذف المحدد</button>
-        <button class="btn btn-sm" onclick="App.clearSelection()">✕ إلغاء</button>
-      </div>
-
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title">
-            <span>📋 قائمة المنتجات</span>
-            <span class="counter-badge" id="productsCounter">0</span>
-          </div>
-        </div>
-        <div class="card-body" style="padding:0"><div id="productsList"><div class="loader"><div class="spinner"></div></div></div></div>
-      </div>
+      <div class="card"><div class="card-body" style="padding:0"><div id="productsList"><div class="loader"><div class="spinner"></div></div></div></div></div>
     </section>
 
     <!-- USERS -->
     <section class="admin-section" id="section-users">
       <div class="page-header">
-        <div><h1 class="page-title"><span class="title-icon">👥</span> المستخدمون</h1><p class="page-subtitle">إدارة حسابات المشترين والموردين</p></div>
+        <div><h1 class="page-title"><span class="title-icon">👥</span> المستخدمون</h1><p class="page-subtitle">إدارة حسابات المشترين والموردين وبياناتهم وحالات التوثيق.</p></div>
         <div class="header-actions-bar">
           <button class="btn btn-outline" onclick="App.exportUsers()">📥 تصدير Excel</button>
           <button class="btn btn-primary" onclick="App.loadUsers()">🔄 تحديث</button>
@@ -559,7 +453,7 @@ tbody tr.row-selected{background:rgba(44,122,184,.08) !important}
     <section class="admin-section" id="section-rfqs">
       <div class="page-header">
         <div><h1 class="page-title"><span class="title-icon">📋</span> طلبات الشراء (RFQs)</h1></div>
-        <button class="btn btn-outline" onclick="App.exportData('purchase_requests')">📥 Excel</button>
+        <button class="btn btn-outline" onclick="App.exportData('purchase_requests')">📥 CSV</button>
       </div>
       <div class="filters-bar">
         <div class="form-field"><label class="form-label">بحث</label><input type="text" class="form-input" id="rfqSearch" placeholder="اسم المنتج..."></div>
@@ -584,7 +478,7 @@ tbody tr.row-selected{background:rgba(44,122,184,.08) !important}
     <!-- MESSAGES -->
     <section class="admin-section" id="section-messages">
       <div class="page-header">
-        <div><h1 class="page-title"><span class="title-icon">💬</span> المحادثات</h1><p class="page-subtitle">مراقبة كل المحادثات</p></div>
+        <div><h1 class="page-title"><span class="title-icon">💬</span> المحادثات</h1><p class="page-subtitle">مراقبة كل المحادثات + إرسال رسائل جماعية</p></div>
         <div class="header-actions-bar">
           <button class="btn btn-purple" onclick="App.openBroadcastMessageModal()">📢 رسالة جماعية</button>
           <button class="btn btn-outline" onclick="App.loadMessages()">🔄 تحديث</button>
@@ -600,7 +494,7 @@ tbody tr.row-selected{background:rgba(44,122,184,.08) !important}
     <section class="admin-section" id="section-contacts">
       <div class="page-header">
         <div><h1 class="page-title"><span class="title-icon">📞</span> سجل التواصل (CRM)</h1></div>
-        <button class="btn btn-outline" onclick="App.exportData('supplier_contacts')">📥 Excel</button>
+        <button class="btn btn-outline" onclick="App.exportData('supplier_contacts')">📥 CSV</button>
       </div>
       <div class="filters-bar">
         <div class="form-field"><label class="form-label">نوع التواصل</label>
@@ -655,7 +549,7 @@ tbody tr.row-selected{background:rgba(44,122,184,.08) !important}
     <section class="admin-section" id="section-analytics">
       <div class="page-header">
         <div><h1 class="page-title"><span class="title-icon">📈</span> التحليلات</h1></div>
-        <button class="btn btn-outline" onclick="App.exportData('analytics_events')">📥 Excel</button>
+        <button class="btn btn-outline" onclick="App.exportData('analytics_events')">📥 CSV</button>
       </div>
       <div class="stats-grid" id="analyticsStats"></div>
       <div class="filters-bar">
@@ -686,13 +580,13 @@ tbody tr.row-selected{background:rgba(44,122,184,.08) !important}
 <div class="modal-overlay hidden" id="userModal">
   <div class="modal wide">
     <div class="modal-header">
-      <div class="modal-title">👤 تفاصيل المستخدم</div>
+      <div class="modal-title">👤 تفاصيل المستخدم الكاملة</div>
       <button class="modal-close" onclick="App.closeModal('userModal')">✕</button>
     </div>
     <div class="modal-body" id="userModalBody"></div>
     <div class="modal-footer">
-      <button class="btn btn-teal" id="btnSaveUser">💾 حفظ</button>
-      <button class="btn btn-warning" id="btnChangePass">🔑 كلمة السر</button>
+      <button class="btn btn-teal" id="btnSaveUser">💾 حفظ التعديلات</button>
+      <button class="btn btn-warning" id="btnChangePass">🔑 تغيير كلمة السر</button>
       <button class="btn btn-outline" id="btnToggleVerify">✅ توثيق</button>
       <button class="btn btn-outline" id="btnToggleSuspend">🚫 تعليق</button>
       <button class="btn btn-outline" id="btnMakeAdmin">👑 Admin</button>
@@ -704,7 +598,7 @@ tbody tr.row-selected{background:rgba(44,122,184,.08) !important}
 <!-- ARTICLE MODAL -->
 <div class="modal-overlay hidden" id="articleModal">
   <div class="modal wide">
-    <div class="modal-header"><div class="modal-title">📝 <span id="articleModalTitle">مقال جديد</span></div><button class="modal-close" onclick="App.closeModal('articleModal')">✕</button></div>
+    <div class="modal-header"><div class="modal-title"><span id="articleModalIcon">📝</span> <span id="articleModalTitle">مقال جديد</span></div><button class="modal-close" onclick="App.closeModal('articleModal')">✕</button></div>
     <div class="modal-body">
       <input type="hidden" id="artId">
       <div class="form-grid">
@@ -738,7 +632,7 @@ tbody tr.row-selected{background:rgba(44,122,184,.08) !important}
 <!-- TICKER MODAL -->
 <div class="modal-overlay hidden" id="tickerModal">
   <div class="modal">
-    <div class="modal-header"><div class="modal-title">📢 <span id="tickerModalTitle">خبر جديد</span></div><button class="modal-close" onclick="App.closeModal('tickerModal')">✕</button></div>
+    <div class="modal-header"><div class="modal-title"><span id="tickerModalIcon">📢</span> <span id="tickerModalTitle">خبر جديد</span></div><button class="modal-close" onclick="App.closeModal('tickerModal')">✕</button></div>
     <div class="modal-body">
       <input type="hidden" id="tnId">
       <div class="form-grid">
@@ -767,241 +661,27 @@ tbody tr.row-selected{background:rgba(44,122,184,.08) !important}
   </div>
 </div>
 
-<!-- PRODUCT FULL MODAL -->
-<div class="modal-overlay hidden" id="productFullModal">
-  <div class="modal extra-wide">
-    <div class="modal-header">
-      <div class="modal-title">📦 <span id="prdModalTitle">منتج جديد</span></div>
-      <button class="modal-close" onclick="App.closeModal('productFullModal')">✕</button>
-    </div>
+<!-- PRODUCT MODAL -->
+<div class="modal-overlay hidden" id="productModal">
+  <div class="modal">
+    <div class="modal-header"><div class="modal-title">📦 تعديل المنتج</div><button class="modal-close" onclick="App.closeModal('productModal')">✕</button></div>
     <div class="modal-body">
-      <input type="hidden" id="prdFullId">
-      
-      <div class="tabs" style="margin-bottom:16px">
-        <div class="tab active" data-prdtab="basic">📋 الأساسية</div>
-        <div class="tab" data-prdtab="chemical">⚗️ الكيميائية</div>
-        <div class="tab" data-prdtab="media">🖼️ الصور والملفات</div>
-        <div class="tab" data-prdtab="meta">🔧 إضافية</div>
-      </div>
-
-      <div id="prdTab-basic">
-        <div class="form-grid">
-          <div class="form-field full">
-            <label class="form-label"><span class="req">*</span> المورد</label>
-            <select class="form-select" id="prdFullSupplier"></select>
-          </div>
-          <div class="form-field full">
-            <label class="form-label"><span class="req">*</span> اسم المنتج</label>
-            <input type="text" class="form-input" id="prdFullName" placeholder="مثال: صودا كاوية 99%">
-          </div>
-          <div class="form-field">
-            <label class="form-label">CAS Number</label>
-            <input type="text" class="form-input" id="prdFullCas" placeholder="1310-73-2" dir="ltr">
-          </div>
-          <div class="form-field">
-            <label class="form-label">الصيغة الكيميائية</label>
-            <input type="text" class="form-input" id="prdFullFormula" placeholder="NaOH" dir="ltr">
-          </div>
-          <div class="form-field">
-            <label class="form-label">الفئة</label>
-            <select class="form-select" id="prdFullCategory"><option value="">اختر فئة</option></select>
-          </div>
-          <div class="form-field">
-            <label class="form-label">التصنيف الفرعي</label>
-            <select class="form-select" id="prdFullSubcategory"><option value="">اختر تصنيف</option></select>
-          </div>
-          <div class="form-field full">
-            <label class="form-label">الوصف <span class="hint">(يدعم الأسطر المتعددة)</span></label>
-            <textarea class="form-textarea" id="prdFullDescription" style="min-height:120px; font-family:'Cairo',sans-serif" placeholder="مثال:&#10;صودا كاوية نقية 99%&#10;تُستخدم في:&#10;- التنظيف&#10;- صناعة الصابون"></textarea>
-          </div>
-          <div class="form-field">
-            <label class="form-label">السعر (جنيه)</label>
-            <input type="number" class="form-input" id="prdFullPrice" step="0.01" min="0">
-          </div>
-          <div class="form-field">
-            <label class="form-label">الوحدة</label>
-            <select class="form-select" id="prdFullUnit">
-              <option value="كجم">كجم</option><option value="طن">طن</option>
-              <option value="لتر">لتر</option><option value="عبوة">عبوة</option>
-              <option value="برميل">برميل</option><option value="جرام">جرام</option>
-            </select>
-          </div>
-          <div class="form-field">
-            <label class="form-label">الكمية المتاحة</label>
-            <input type="text" class="form-input" id="prdFullQuantity" placeholder="مثال: 500 كجم">
-          </div>
-          <div class="form-field">
-            <label class="form-label">الحد الأدنى للطلب</label>
-            <input type="text" class="form-input" id="prdFullMinOrder" placeholder="مثال: 50 كجم">
-          </div>
-          <div class="form-field">
-            <label class="form-label">حالة المخزون</label>
-            <select class="form-select" id="prdFullStock">
-              <option value="available">متوفر</option>
-              <option value="limited">محدود</option>
-              <option value="out_of_stock">غير متوفر</option>
-              <option value="discontinued">متوقف</option>
-            </select>
-          </div>
-          <div class="form-field">
-            <label class="form-label">الحالة</label>
-            <select class="form-select" id="prdFullStatus">
-              <option value="active">✅ نشط</option>
-              <option value="hidden">🙈 مخفي</option>
-              <option value="sold">💰 مباع</option>
-            </select>
-          </div>
-        </div>
-      </div>
-
-      <div id="prdTab-chemical" style="display:none">
-        <div class="form-grid">
-          <div class="form-field"><label class="form-label">النقاء (Purity)</label><input type="text" class="form-input" id="prdFullPurity" placeholder="99%"></div>
-          <div class="form-field"><label class="form-label">الدرجة (Grade)</label><input type="text" class="form-input" id="prdFullGrade" placeholder="Technical / Food / Pharma"></div>
-          <div class="form-field"><label class="form-label">بلد المنشأ</label><input type="text" class="form-input" id="prdFullOrigin" placeholder="مصر / الصين"></div>
-          <div class="form-field"><label class="form-label">التعبئة (Packaging)</label><input type="text" class="form-input" id="prdFullPackaging" placeholder="أكياس 25 كجم"></div>
-          <div class="form-field"><label class="form-label">الوزن الجزيئي</label><input type="number" class="form-input" id="prdFullMolecularWeight" step="0.001" placeholder="40.00"></div>
-          <div class="form-field"><label class="form-label">الكثافة</label><input type="text" class="form-input" id="prdFullDensity" placeholder="2.13 g/cm³"></div>
-          <div class="form-field"><label class="form-label">نقطة الانصهار</label><input type="text" class="form-input" id="prdFullMelting" placeholder="318°C"></div>
-          <div class="form-field"><label class="form-label">نقطة الغليان</label><input type="text" class="form-input" id="prdFullBoiling" placeholder="1390°C"></div>
-          <div class="form-field"><label class="form-label">الذوبانية</label><input type="text" class="form-input" id="prdFullSolubility" placeholder="Soluble in water"></div>
-          <div class="form-field"><label class="form-label">المظهر</label><input type="text" class="form-input" id="prdFullAppearance" placeholder="White solid"></div>
-          <div class="form-field"><label class="form-label">تصنيف الخطر</label><input type="text" class="form-input" id="prdFullHazard" placeholder="8 - Corrosive"></div>
-          <div class="form-field full"><label class="form-label">شروط التخزين</label><textarea class="form-textarea" id="prdFullStorage" style="min-height:60px"></textarea></div>
-        </div>
-      </div>
-
-      <div id="prdTab-media" style="display:none">
-        <div class="form-field full" style="margin-bottom:16px">
-          <label class="form-label">🖼️ الصورة الرئيسية</label>
-          <div style="display:flex; gap:8px; flex-wrap:wrap">
-            <input type="url" class="form-input" id="prdFullImageUrl" placeholder="https://drive.google.com/... أو https://..." style="flex:1; min-width:250px" dir="ltr">
-            <button class="btn btn-outline btn-sm" type="button" onclick="App.triggerMainImageUpload()">📤 رفع ملف</button>
-            <input type="file" id="prdMainImageFile" accept="image/*" style="display:none" onchange="App.handleMainImageUpload(event)">
-          </div>
-          <div id="prdMainImagePreview" style="margin-top:10px"></div>
-        </div>
-
-        <div class="form-field full" style="margin-bottom:16px">
-          <label class="form-label">📸 صور إضافية</label>
-          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px">
-            <input type="url" class="form-input" id="prdExtraImageUrl" placeholder="الصق رابط صورة (Google Drive / أي رابط)..." style="flex:1; min-width:250px" dir="ltr">
-            <button class="btn btn-outline btn-sm" type="button" onclick="App.addExtraImageFromInput()">➕ إضافة</button>
-            <button class="btn btn-outline btn-sm" type="button" onclick="App.triggerExtraImagesUpload()">📤 رفع ملفات</button>
-            <input type="file" id="prdExtraImagesFiles" accept="image/*" multiple style="display:none" onchange="App.handleExtraImagesUpload(event)">
-          </div>
-          <div id="prdExtraImagesPreview" class="img-preview-grid"></div>
-        </div>
-
-        <div class="form-grid" style="margin-bottom:16px">
-          <div class="form-field">
-            <label class="form-label">📄 رابط MSDS</label>
-            <div style="display:flex; gap:6px">
-              <input type="url" class="form-input" id="prdFullMsdsUrl" placeholder="Google Drive / أي رابط" style="flex:1" dir="ltr">
-              <button class="btn btn-outline btn-sm" type="button" onclick="App.triggerMsdsUpload()">📤</button>
-              <input type="file" id="prdMsdsFile" accept=".pdf,.doc,.docx" style="display:none" onchange="App.handleMsdsUpload(event)">
-            </div>
-          </div>
-          <div class="form-field">
-            <label class="form-label">📄 رابط SDS</label>
-            <div style="display:flex; gap:6px">
-              <input type="url" class="form-input" id="prdFullSdsUrl" placeholder="Google Drive / أي رابط" style="flex:1" dir="ltr">
-              <button class="btn btn-outline btn-sm" type="button" onclick="App.triggerSdsUpload()">📤</button>
-              <input type="file" id="prdSdsFile" accept=".pdf,.doc,.docx" style="display:none" onchange="App.handleSdsUpload(event)">
-            </div>
-          </div>
-        </div>
-
-        <div class="info-box green">
-          ✅ <strong>دعم كامل لـ Google Drive:</strong> عند الحفظ، سيتم تحميل الصور من Drive ورفعها تلقائياً على Supabase Storage<br>
-          <strong>الصيغ المدعومة:</strong><br>
-          • <code dir="ltr">https://drive.google.com/file/d/FILE_ID/view</code><br>
-          • <code dir="ltr">https://drive.google.com/open?id=FILE_ID</code><br>
-          • <code dir="ltr">https://drive.google.com/uc?id=FILE_ID</code><br>
-          <br>
-          <strong>⚠️ مهم:</strong> تأكد أن الملف في Google Drive <strong>Public</strong>
-        </div>
-      </div>
-
-      <div id="prdTab-meta" style="display:none">
-        <div class="form-grid">
-          <div class="form-field"><label class="form-label">عدد المشاهدات</label><input type="number" class="form-input" id="prdFullViews" min="0" value="0"></div>
-          <div class="form-field"><label class="form-label">views_count</label><input type="number" class="form-input" id="prdFullViewsCount" min="0" value="0"></div>
-          <div class="form-field"><label class="form-label">متوسط التقييم</label><input type="number" class="form-input" id="prdFullRating" min="0" max="5" step="0.01" value="0"></div>
-          <div class="form-field"><label class="form-label">Sub Category (نص)</label><input type="text" class="form-input" id="prdFullSubCatText"></div>
-          <div class="form-field full"><label class="form-check"><input type="checkbox" id="prdFullFeatured"><label for="prdFullFeatured">⭐ منتج مميز</label></label></div>
-          <div class="form-field full"><label class="form-check"><input type="checkbox" id="prdFullHidePrice"><label for="prdFullHidePrice">🙈 إخفاء السعر</label></label></div>
-        </div>
-      </div>
-    </div>
-    <div class="modal-footer">
-      <button class="btn btn-primary" id="prdFullSaveBtn" onclick="App.saveFullProduct()">💾 حفظ المنتج</button>
-      <button class="btn btn-outline" onclick="App.closeModal('productFullModal')">إلغاء</button>
-    </div>
-  </div>
-</div>
-
-<!-- CSV IMPORT MODAL -->
-<div class="modal-overlay hidden" id="csvImportModal">
-  <div class="modal extra-wide">
-    <div class="modal-header">
-      <div class="modal-title">📤 استيراد منتجات من CSV</div>
-      <button class="modal-close" onclick="App.closeModal('csvImportModal')">✕</button>
-    </div>
-    <div class="modal-body">
-      <div class="info-box green" style="margin-bottom:16px">
-        <div style="font-weight:700; margin-bottom:6px">📋 خطوات الاستيراد</div>
-        <ol style="margin-right:20px; font-size:13px; line-height:1.9">
-          <li>حمّل ملف CSV النموذجي (فيه كل الأعمدة)</li>
-          <li>عدّل البيانات في Excel (يدعم الأسطر المتعددة داخل الخلايا)</li>
-          <li>احفظ الملف بصيغة <strong>CSV UTF-8</strong></li>
-          <li>ارفع الملف → ستشاهد معاينة كاملة لكل الأعمدة</li>
-          <li>اختر المورد → اضغط استيراد (سيتم رفع الصور على Supabase تلقائياً)</li>
-        </ol>
-      </div>
-
+      <input type="hidden" id="prdId">
       <div class="form-grid">
-        <div class="form-field full">
-          <label class="form-label"><span class="req">*</span> المورد المستهدف</label>
-          <select class="form-select" id="csvSupplierSelect"></select>
+        <div class="form-field full"><label class="form-label">اسم المنتج</label><input type="text" class="form-input" id="prdName" disabled></div>
+        <div class="form-field"><label class="form-label">الحالة</label>
+          <select class="form-select" id="prdStatus"><option value="active">نشط</option><option value="hidden">مخفي</option><option value="sold">مباع</option></select>
         </div>
-        <div class="form-field full">
-          <label class="form-label"><span class="req">*</span> ملف CSV</label>
-          <div style="display:flex; gap:8px; flex-wrap:wrap">
-            <input type="file" id="csvFileInput" accept=".csv,.txt" class="form-input" style="flex:1; min-width:200px">
-            <button class="btn btn-outline" type="button" onclick="App.downloadCsvTemplate()">📥 تحميل النموذج</button>
-          </div>
-        </div>
-        <div class="form-field full">
-          <label class="form-check">
-            <input type="checkbox" id="csvUpdateExisting">
-            <label for="csvUpdateExisting">تحديث المنتجات الموجودة (بنفس CAS + الاسم)</label>
-          </label>
-        </div>
-      </div>
-
-      <div id="csvPreviewWrap" style="display:none; margin-top:16px">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px">
-          <strong>📊 معاينة كاملة (<span id="csvPreviewCount">0</span> منتج فعلي)</strong>
-          <div style="display:flex; gap:8px">
-            <button class="btn btn-sm btn-outline" onclick="App.downloadPreviewCsv()">📥 تحميل المعاينة</button>
-            <button class="btn btn-sm btn-outline" onclick="App.selectAllPreviewCols()">✓ كل الأعمدة</button>
-            <button class="btn btn-sm btn-outline" onclick="App.selectNonePreviewCols()">✕ إلغاء الكل</button>
-          </div>
-        </div>
-
-        <div style="font-size:12px; font-weight:700; margin-bottom:6px">📌 اختر الأعمدة للعرض:</div>
-        <div class="col-selector" id="csvColSelector"></div>
-
-        <div id="csvErrors"></div>
-        <div class="table-wrap" style="max-height:500px; overflow:auto">
-          <table id="csvPreviewTable"><thead></thead><tbody></tbody></table>
-        </div>
+        <div class="form-field"><label class="form-label">المشاهدات (views)</label><input type="number" class="form-input" id="prdViews" min="0"></div>
+        <div class="form-field"><label class="form-label">views_count</label><input type="number" class="form-input" id="prdViewsCount" min="0"></div>
+        <div class="form-field"><label class="form-label">التقييم</label><input type="number" class="form-input" id="prdRating" min="0" max="5" step="0.01"></div>
+        <div class="form-field full"><label class="form-check"><input type="checkbox" id="prdFeatured"><label for="prdFeatured">⭐ مميز</label></label></div>
+        <div class="form-field full"><label class="form-check"><input type="checkbox" id="prdHidePrice"><label for="prdHidePrice">🙈 إخفاء السعر</label></label></div>
       </div>
     </div>
     <div class="modal-footer">
-      <button class="btn btn-teal" id="csvImportBtn" onclick="App.executeCsvImport()" disabled>📤 استيراد المنتجات</button>
-      <button class="btn btn-outline" onclick="App.closeModal('csvImportModal')">إلغاء</button>
+      <button class="btn btn-primary" onclick="App.saveProduct()">💾 حفظ</button>
+      <button class="btn btn-outline" onclick="App.closeModal('productModal')">إلغاء</button>
     </div>
   </div>
 </div>
@@ -1019,8 +699,8 @@ tbody tr.row-selected{background:rgba(44,122,184,.08) !important}
         <button class="btn btn-outline btn-sm" onclick="App.generateStrongPass()">🎲 توليد قوية</button>
         <button class="btn btn-outline btn-sm" onclick="App.copyPassToClipboard()">📋 نسخ</button>
       </div>
-      <div class="info-box" style="margin-top:14px">
-        ℹ️ سيتم تحديث كلمة السر في <code>auth.users</code> عبر Edge Function.
+      <div style="margin-top:14px; padding:12px; background:var(--c-primary-50); border-radius:var(--r-sm); font-size:12.5px; line-height:1.7">
+        ℹ️ <strong>ملاحظة:</strong> سيتم تحديث كلمة السر في <code>auth.users</code> وفي <code>profiles</code> مباشرة عبر Edge Function.
       </div>
     </div>
     <div class="modal-footer">
@@ -1033,7 +713,10 @@ tbody tr.row-selected{background:rgba(44,122,184,.08) !important}
 <!-- BROADCAST NOTIFICATION MODAL -->
 <div class="modal-overlay hidden" id="broadcastNotifModal">
   <div class="modal wide">
-    <div class="modal-header"><div class="modal-title">📢 إرسال إشعار جماعي</div><button class="modal-close" onclick="App.closeModal('broadcastNotifModal')">✕</button></div>
+    <div class="modal-header">
+      <div class="modal-title">📢 إرسال إشعار جماعي</div>
+      <button class="modal-close" onclick="App.closeModal('broadcastNotifModal')">✕</button>
+    </div>
     <div class="modal-body">
       <label class="form-label" style="margin-bottom:8px; display:block">اختر الفئة المستهدفة</label>
       <div class="target-selector" id="notifTargetSelector">
@@ -1042,14 +725,25 @@ tbody tr.row-selected{background:rgba(44,122,184,.08) !important}
         <div class="target-option" data-target="buyers"><span class="icon">🛒</span><div class="label">المشترين</div></div>
         <div class="target-option" data-target="specific"><span class="icon">👤</span><div class="label">مستخدم محدد</div></div>
       </div>
+
       <div id="notifSpecificUserWrap" style="display:none; margin-bottom:14px">
         <label class="form-label">اختر المستخدم</label>
         <select class="form-select" id="notifSpecificUser"><option value="">جاري التحميل...</option></select>
       </div>
+
       <div class="form-grid">
-        <div class="form-field full"><label class="form-label"><span class="req">*</span> عنوان الإشعار</label><input type="text" class="form-input" id="bcNotifTitle"></div>
-        <div class="form-field full"><label class="form-label">الرسالة</label><textarea class="form-textarea" id="bcNotifMessage" style="min-height:100px"></textarea></div>
-        <div class="form-field"><label class="form-label">النوع</label><input type="text" class="form-input" id="bcNotifType" value="admin_broadcast"></div>
+        <div class="form-field full">
+          <label class="form-label"><span class="req">*</span> عنوان الإشعار</label>
+          <input type="text" class="form-input" id="bcNotifTitle" placeholder="مثال: عرض خاص لفترة محدودة">
+        </div>
+        <div class="form-field full">
+          <label class="form-label">الرسالة</label>
+          <textarea class="form-textarea" id="bcNotifMessage" style="min-height:100px" placeholder="اكتب تفاصيل الإشعار..."></textarea>
+        </div>
+        <div class="form-field">
+          <label class="form-label">النوع</label>
+          <input type="text" class="form-input" id="bcNotifType" value="admin_broadcast">
+        </div>
       </div>
     </div>
     <div class="modal-footer">
@@ -1062,7 +756,10 @@ tbody tr.row-selected{background:rgba(44,122,184,.08) !important}
 <!-- BROADCAST MESSAGE MODAL -->
 <div class="modal-overlay hidden" id="broadcastMsgModal">
   <div class="modal wide">
-    <div class="modal-header"><div class="modal-title">💬 إرسال رسالة جماعية</div><button class="modal-close" onclick="App.closeModal('broadcastMsgModal')">✕</button></div>
+    <div class="modal-header">
+      <div class="modal-title">💬 إرسال رسالة جماعية</div>
+      <button class="modal-close" onclick="App.closeModal('broadcastMsgModal')">✕</button>
+    </div>
     <div class="modal-body">
       <label class="form-label" style="margin-bottom:8px; display:block">اختر الفئة المستهدفة</label>
       <div class="target-selector" id="msgTargetSelector">
@@ -1070,10 +767,17 @@ tbody tr.row-selected{background:rgba(44,122,184,.08) !important}
         <div class="target-option" data-target="suppliers"><span class="icon">🏭</span><div class="label">الموردين</div></div>
         <div class="target-option" data-target="buyers"><span class="icon">🛒</span><div class="label">المشترين</div></div>
       </div>
+
       <div class="form-grid">
-        <div class="form-field full"><label class="form-label"><span class="req">*</span> نص الرسالة</label><textarea class="form-textarea" id="bcMsgText" style="min-height:120px"></textarea></div>
+        <div class="form-field full">
+          <label class="form-label"><span class="req">*</span> نص الرسالة</label>
+          <textarea class="form-textarea" id="bcMsgText" style="min-height:120px" placeholder="اكتب نص الرسالة..."></textarea>
+        </div>
       </div>
-      <div class="info-box" style="margin-top:14px">ℹ️ سيتم إرسال رسالة واحدة لكل مستخدم في الفئة المستهدفة.</div>
+
+      <div style="margin-top:14px; padding:12px; background:rgba(53,101,213,.1); border-radius:var(--r-sm); font-size:12.5px; line-height:1.7">
+        ℹ️ سيتم إرسال رسالة واحدة لكل مستخدم في الفئة المستهدفة، وستظهر في صندوق الرسائل الخاص به.
+      </div>
     </div>
     <div class="modal-footer">
       <button class="btn btn-purple" id="bcMsgSendBtn" onclick="App.sendBroadcastMessage()">📤 إرسال</button>
@@ -1097,18 +801,17 @@ tbody tr.row-selected{background:rgba(44,122,184,.08) !important}
 <div class="toast-container" id="toastContainer"></div>
 
 <script>
-/* ═══════════════════════════════════════════════════════
-   CONFIG
-   ═══════════════════════════════════════════════════════ */
 const SUPABASE_URL = 'https://soqvhvqtpgeoxwmkvbih.supabase.co';
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNvcXZodnF0cGdlb3h3bWt2YmloIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODAwOTYwODQsImV4cCI6MjA5NTY3MjA4NH0.7o0KP2SEV4Pr2Y_tEcQ3rEFyo_PBwI8rbq9CMh2AveA';
 const ADMIN_PASSWORD = '224466889900';
 const SESSION_KEY = 'chemato_admin_session';
 const EDGE_FN_URL = `${SUPABASE_URL}/functions/v1/admin-actions`;
-const STORAGE_BUCKET = 'chemato-files';
 
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
+/* ══════════════════════════════════════════════════
+   Edge Function Caller — لحل مشاكل الباسورد والحذف
+   ══════════════════════════════════════════════════ */
 async function callAdminEdge(action, params = {}) {
   const res = await fetch(EDGE_FN_URL, {
     method: 'POST',
@@ -1125,55 +828,6 @@ async function callAdminEdge(action, params = {}) {
   return data;
 }
 
-/* ═══════════════════════════════════════════════════════
-   GOOGLE DRIVE URL CONVERTER
-   ═══════════════════════════════════════════════════════ */
-function convertGoogleDriveUrl(url) {
-  if (!url || typeof url !== 'string') return url;
-  url = url.trim();
-  
-  if (!url.includes('drive.google.com') && !url.includes('docs.google.com')) {
-    return url;
-  }
-  
-  let fileId = null;
-  let m = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
-  if (m) fileId = m[1];
-  if (!fileId) {
-    m = url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
-    if (m) fileId = m[1];
-  }
-  if (!fileId) {
-    m = url.match(/\/uc\?.*?id=([a-zA-Z0-9_-]+)/);
-    if (m) fileId = m[1];
-  }
-  if (!fileId) {
-    m = url.match(/\/thumbnail\?.*?id=([a-zA-Z0-9_-]+)/);
-    if (m) fileId = m[1];
-  }
-  
-  if (!fileId) return url;
-  return `https://lh3.googleusercontent.com/d/${fileId}`;
-}
-
-function convertGoogleDriveEmbed(url) {
-  if (!url || typeof url !== 'string') return url;
-  url = url.trim();
-  if (!url.includes('drive.google.com')) return url;
-  
-  let m = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
-  let fileId = m ? m[1] : null;
-  if (!fileId) {
-    m = url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
-    if (m) fileId = m[1];
-  }
-  if (!fileId) return url;
-  return `https://drive.google.com/file/d/${fileId}/preview`;
-}
-
-/* ═══════════════════════════════════════════════════════
-   APP OBJECT
-   ═══════════════════════════════════════════════════════ */
 const App = {
   state: {
     articles: [], ticker: [], products: [], users: [], rfqs: [], offers: [], quotes: [],
@@ -1181,41 +835,25 @@ const App = {
     follows: [], favorites: [], categories: [], subcategories: [],
     analytics: [], visitors: [], artTags: [],
     userCache: {},
-    editingIds: {}, currentUser: null,
-    notifTarget: 'all', msgTarget: 'all',
-    productFilters: { search: '', supplier: '', category: '', status: '', featured: '', stock: '' },
-    selectedProductIds: new Set(),
-    extraImages: [],
-    productSuppliers: [],
-    productCategories: [],
-    productSubcategories: [],
-    csvParsedData: [],
-    csvAllColumns: [],
-    csvVisibleColumns: new Set()
+    editingIds: {}, currentUser: null, selectedChatUser: null,
+    notifTarget: 'all', msgTarget: 'all'
   },
 
   init() {
-    this.setupTheme();
-    this.setupLogin();
-    this.setupNav();
-    this.setupModals();
-    this.setupTabs();
-    this.setupTargetSelectors();
-    this.setupProductTabs();
-    this.checkSession();
+    this.setupTheme(); this.setupLogin(); this.setupNav(); this.setupModals();
+    this.setupTabs(); this.setupTargetSelectors(); this.checkSession();
   },
 
   setupTheme() {
     const saved = localStorage.getItem('chemato-theme') || 'light';
     document.documentElement.setAttribute('data-theme', saved);
-    const btn = document.getElementById('themeToggle');
-    btn.textContent = saved === 'dark' ? '☀️' : '🌙';
-    btn.addEventListener('click', () => {
+    document.getElementById('themeToggle').textContent = saved === 'dark' ? '☀️' : '🌙';
+    document.getElementById('themeToggle').addEventListener('click', () => {
       const cur = document.documentElement.getAttribute('data-theme');
       const next = cur === 'dark' ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', next);
       localStorage.setItem('chemato-theme', next);
-      btn.textContent = next === 'dark' ? '☀️' : '🌙';
+      document.getElementById('themeToggle').textContent = next === 'dark' ? '☀️' : '🌙';
     });
   },
 
@@ -1266,21 +904,15 @@ const App = {
     document.querySelectorAll('.admin-section').forEach(s => s.classList.toggle('active', s.id === `section-${section}`));
     document.getElementById('adminSidebar').classList.remove('open');
     const loaders = {
-      articles: () => this.loadArticles(),
-      ticker: () => this.loadTicker(),
-      products: () => this.loadProducts(),
-      users: () => this.loadUsers(),
-      rfqs: () => this.loadRfqs(),
-      offers: () => { this.loadOffers(); this.loadQuotes(); },
-      messages: () => this.loadMessages(),
-      contacts: () => this.loadContacts(),
+      articles: () => this.loadArticles(), ticker: () => this.loadTicker(),
+      products: () => this.loadProducts(), users: () => this.loadUsers(),
+      rfqs: () => this.loadRfqs(), offers: () => { this.loadOffers(); this.loadQuotes(); },
+      messages: () => this.loadMessages(), contacts: () => this.loadContacts(),
       notifications: () => this.loadNotifications(),
       reviews: () => { this.loadReviews(); this.loadRatings(); },
-      follows: () => this.loadFollows(),
-      favorites: () => this.loadFavorites(),
+      follows: () => this.loadFollows(), favorites: () => this.loadFavorites(),
       categories: () => { this.loadCategories(); this.loadSubcategories(); },
-      analytics: () => this.loadAnalytics(),
-      visitors: () => this.loadVisitors()
+      analytics: () => this.loadAnalytics(), visitors: () => this.loadVisitors()
     };
     if (loaders[section]) loaders[section]();
   },
@@ -1288,7 +920,6 @@ const App = {
   setupTabs() {
     document.querySelectorAll('.tabs').forEach(tg => {
       tg.querySelectorAll('.tab').forEach(tab => {
-        if (tab.dataset.prdtab) return;
         tab.addEventListener('click', () => {
           tg.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
           tab.classList.add('active');
@@ -1301,20 +932,8 @@ const App = {
     });
   },
 
-  setupProductTabs() {
-    document.querySelectorAll('[data-prdtab]').forEach(tab => {
-      tab.addEventListener('click', () => {
-        document.querySelectorAll('[data-prdtab]').forEach(t => t.classList.remove('active'));
-        tab.classList.add('active');
-        ['basic', 'chemical', 'media', 'meta'].forEach(t => {
-          const el = document.getElementById(`prdTab-${t}`);
-          if (el) el.style.display = t === tab.dataset.prdtab ? 'block' : 'none';
-        });
-      });
-    });
-  },
-
   setupTargetSelectors() {
+    // Notif target selector
     document.querySelectorAll('#notifTargetSelector .target-option').forEach(opt => {
       opt.addEventListener('click', () => {
         document.querySelectorAll('#notifTargetSelector .target-option').forEach(o => o.classList.remove('active'));
@@ -1323,6 +942,7 @@ const App = {
         document.getElementById('notifSpecificUserWrap').style.display = opt.dataset.target === 'specific' ? 'block' : 'none';
       });
     });
+    // Msg target selector
     document.querySelectorAll('#msgTargetSelector .target-option').forEach(opt => {
       opt.addEventListener('click', () => {
         document.querySelectorAll('#msgTargetSelector .target-option').forEach(o => o.classList.remove('active'));
@@ -1336,262 +956,32 @@ const App = {
     document.querySelectorAll('.modal-overlay').forEach(o => {
       o.addEventListener('click', e => { if (e.target === o) o.classList.add('hidden'); });
     });
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') document.querySelectorAll('.modal-overlay:not(.hidden)').forEach(m => m.classList.add('hidden'));
-    });
     const ti = document.getElementById('artTagsInput');
-    if (ti) {
-      ti.addEventListener('keydown', e => {
-        if (e.key === 'Enter' || e.key === ',') {
-          e.preventDefault();
-          const v = ti.value.trim().replace(/,$/, '');
-          if (v && !this.state.artTags.includes(v)) { this.state.artTags.push(v); this.renderTags(); }
-          ti.value = '';
-        } else if (e.key === 'Backspace' && !ti.value && this.state.artTags.length) {
-          this.state.artTags.pop(); this.renderTags();
-        }
-      });
-    }
+    ti.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ',') {
+        e.preventDefault();
+        const v = ti.value.trim().replace(/,$/, '');
+        if (v && !this.state.artTags.includes(v)) { this.state.artTags.push(v); this.renderTags(); }
+        ti.value = '';
+      } else if (e.key === 'Backspace' && !ti.value && this.state.artTags.length) {
+        this.state.artTags.pop(); this.renderTags();
+      }
+    });
   },
 
   openModal(id) { document.getElementById(id).classList.remove('hidden'); },
   closeModal(id) { document.getElementById(id).classList.add('hidden'); },
 
-  /* ═══════════════════════════════════════════════════════
-     FILE MIGRATION - تحميل من Drive ورفع على Supabase
-     ═══════════════════════════════════════════════════════ */
-  
-  /* تحويل رابط خارجي إلى Supabase Storage */
-  async migrateUrlToSupabase(sourceUrl, folder = 'products/images') {
-    if (!sourceUrl || typeof sourceUrl !== 'string') return null;
-    sourceUrl = sourceUrl.trim();
-    if (!sourceUrl) return null;
-    
-    // لو الرابط أصلاً من Supabase → رجعه كما هو
-    if (sourceUrl.includes('supabase.co/storage')) {
-      return sourceUrl;
-    }
-    
-    // لو الرابط مش http → رجعه
-    if (!/^https?:\/\//i.test(sourceUrl)) {
-      return sourceUrl;
-    }
-    
-    const isDrive = sourceUrl.includes('drive.google.com') || 
-                    sourceUrl.includes('docs.google.com') ||
-                    sourceUrl.includes('lh3.googleusercontent.com');
-    
-    // حوّل رابط Drive للصيغة المباشرة
-    const directUrl = convertGoogleDriveUrl(sourceUrl);
-    
-    try {
-      // حمّل الملف
-      const response = await fetch(directUrl, {
-        method: 'GET',
-        mode: 'cors',
-        cache: 'no-cache'
-      });
-      
-      if (!response.ok) {
-        throw new Error(`HTTP ${response.status}`);
-      }
-      
-      const blob = await response.blob();
-      
-      // تحقق من الحجم
-      if (blob.size > 25 * 1024 * 1024) {
-        throw new Error('الملف أكبر من 25MB');
-      }
-      
-      // ارفع على Supabase
-      const publicUrl = await this._uploadBlobToSupabase(blob, folder, sourceUrl);
-      console.log(`✅ رُفعت الصورة: ${publicUrl}`);
-      return publicUrl;
-      
-    } catch (e) {
-      console.error(`❌ فشل تحميل ${sourceUrl}:`, e.message);
-      // Fallback: رجّع الرابط المحوّل
-      return isDrive ? directUrl : sourceUrl;
-    }
-  },
-
-  /* رفع blob على Supabase Storage */
-  async _uploadBlobToSupabase(blob, folder, originalUrl) {
-    // استخرج الامتداد
-    let ext = 'jpg';
-    const extMatch = originalUrl.match(/\.(jpg|jpeg|png|gif|webp|svg|bmp|pdf|doc|docx)/i);
-    if (extMatch) {
-      ext = extMatch[1].toLowerCase();
-    } else if (blob.type) {
-      const mimeExt = blob.type.split('/')[1];
-      if (mimeExt) {
-        ext = mimeExt === 'jpeg' ? 'jpg' : mimeExt;
-        if (ext === 'svg+xml') ext = 'svg';
-        if (ext === 'vnd.openxmlformats-officedocument.wordprocessingml.document') ext = 'docx';
-        if (ext === 'msword') ext = 'doc';
-      }
-    }
-    
-    const fileName = `${folder}/${Date.now()}-${Math.random().toString(36).slice(2, 10)}.${ext}`;
-    
-    const { data, error } = await supabaseClient.storage
-      .from(STORAGE_BUCKET)
-      .upload(fileName, blob, {
-        cacheControl: '31536000',
-        upsert: false,
-        contentType: blob.type || 'image/jpeg'
-      });
-    
-    if (error) throw new Error(error.message || 'فشل رفع Supabase');
-    
-    const { data: urlData } = supabaseClient.storage
-      .from(STORAGE_BUCKET)
-      .getPublicUrl(data.path);
-    
-    return urlData.publicUrl;
-  },
-
-  /* ═══════════ MIGRATE ALL IMAGES TO SUPABASE ═══════════ */
-  async migrateAllImagesToSupabase(event) {
-    const btn = event?.target;
-    const oldTxt = btn?.textContent;
-    
-    if (!confirm('🖼️ سيتم تحميل كل صور المنتجات من Google Drive ورفعها على Supabase Storage.\n\n⚠️ العملية قد تأخذ عدة دقائق حسب عدد الصور.\n\nهل تريد المتابعة؟')) {
-      return;
-    }
-    
-    if (btn) { btn.disabled = true; btn.textContent = '⏳ جاري الفحص...'; }
-    
-    // Progress UI
-    const progressWrap = document.createElement('div');
-    progressWrap.className = 'migration-progress';
-    progressWrap.id = 'migrationProgress';
-    progressWrap.innerHTML = `
-      <div class="title">🖼️ جاري رفع الصور على Supabase...</div>
-      <div class="bar"><div class="bar-fill" id="migProgressBar"></div></div>
-      <div class="text" id="migProgressText">جاري التحضير...</div>
-      <div class="stats">
-        <div class="stat"><span style="color:var(--c-accent)">✅</span> <span id="migSuccess">0</span></div>
-        <div class="stat"><span style="color:var(--c-text-muted)">⏭️</span> <span id="migSkipped">0</span></div>
-        <div class="stat"><span style="color:var(--c-danger)">❌</span> <span id="migFailed">0</span></div>
-      </div>
-    `;
-    document.body.appendChild(progressWrap);
-    
-    try {
-      // جلب كل المنتجات
-      const allProducts = await this.fetchAllData('products', 
-        'id, name, image_url, images, msds_url, sds_url'
-      );
-      
-      const total = allProducts.length;
-      let success = 0, skipped = 0, failed = 0;
-      const errors = [];
-      
-      for (let i = 0; i < allProducts.length; i++) {
-        const p = allProducts[i];
-        
-        // تحديث Progress
-        const percent = Math.round(((i + 1) / total) * 100);
-        const bar = document.getElementById('migProgressBar');
-        const txt = document.getElementById('migProgressText');
-        const sucEl = document.getElementById('migSuccess');
-        const skipEl = document.getElementById('migSkipped');
-        const failEl = document.getElementById('migFailed');
-        
-        if (bar) bar.style.width = percent + '%';
-        if (txt) txt.textContent = `${i + 1} / ${total} - ${(p.name || '').slice(0, 40)}`;
-        if (sucEl) sucEl.textContent = success;
-        if (skipEl) skipEl.textContent = skipped;
-        if (failEl) failEl.textContent = failed;
-        
-        // تحقق من الحاجة للترحيل
-        const imageNeeds = p.image_url && !p.image_url.includes('supabase.co/storage');
-        const msdsNeeds = p.msds_url && !p.msds_url.includes('supabase.co/storage');
-        const sdsNeeds = p.sds_url && !p.sds_url.includes('supabase.co/storage');
-        const extrasNeed = Array.isArray(p.images) && 
-          p.images.some(url => url && !url.includes('supabase.co/storage'));
-        
-        if (!imageNeeds && !msdsNeeds && !sdsNeeds && !extrasNeed) {
-          skipped++;
-          continue;
-        }
-        
-        try {
-          const updatePayload = {};
-          
-          if (imageNeeds) {
-            updatePayload.image_url = await this.migrateUrlToSupabase(p.image_url, 'products/images');
-          }
-          if (msdsNeeds) {
-            updatePayload.msds_url = await this.migrateUrlToSupabase(p.msds_url, 'products/msds');
-          }
-          if (sdsNeeds) {
-            updatePayload.sds_url = await this.migrateUrlToSupabase(p.sds_url, 'products/sds');
-          }
-          if (extrasNeed) {
-            const newExtra = [];
-            for (const url of p.images) {
-              if (!url) continue;
-              if (url.includes('supabase.co/storage')) {
-                newExtra.push(url);
-              } else {
-                const newUrl = await this.migrateUrlToSupabase(url, 'products/images');
-                if (newUrl) newExtra.push(newUrl);
-              }
-            }
-            updatePayload.images = newExtra.length > 0 ? newExtra : null;
-          }
-          
-          if (Object.keys(updatePayload).length > 0) {
-            updatePayload.updated_at = new Date().toISOString();
-            const { error } = await supabaseClient
-              .from('products')
-              .update(updatePayload)
-              .eq('id', p.id);
-            if (error) throw error;
-          }
-          
-          success++;
-        } catch (e) {
-          failed++;
-          errors.push(`${(p.name || p.id).slice(0, 40)}: ${e.message}`);
-        }
-        
-        // اسمح للـ UI يتحدث
-        if (i % 3 === 0) await new Promise(r => setTimeout(r, 30));
-      }
-      
-      // إزالة Progress
-      progressWrap.remove();
-      
-      this.showToast(success > 0 ? 'success' : 'info', 
-        success > 0 ? 'تم الرفع ✅' : 'لا حاجة للترحيل',
-        `✅ ${success} محدّث • ⏭️ ${skipped} بدون تغيير • ❌ ${failed} فشل`);
-      
-      if (errors.length) {
-        console.warn('Migration errors:', errors);
-        this.showToast('warning', 'تنبيه', `${errors.length} فشل - تحقق من Console (F12)`);
-      }
-      
-      // أعد التحميل
-      await this.loadProducts();
-      
-    } catch (e) {
-      console.error('Migration error:', e);
-      this.showToast('error', 'فشل Migration', e.message);
-      document.getElementById('migrationProgress')?.remove();
-    } finally {
-      if (btn) { btn.disabled = false; btn.textContent = oldTxt || '🖼️ رفع الصور على Supabase'; }
-    }
-  },
-
   /* ═══════════ USER CACHE ═══════════ */
   async buildUserCache() {
     try {
-      const allUsers = await this.fetchAllData('profiles', 'id, full_name, company_name, email, user_type, avatar_url, is_verified');
+      const { data, error } = await supabaseClient
+        .from('profiles')
+        .select('id, full_name, company_name, email, user_type, avatar_url, is_verified')
+        .limit(2000);
+      if (error) throw error;
       const cache = {};
-      allUsers.forEach(u => {
+      (data || []).forEach(u => {
         cache[u.id] = {
           name: u.full_name || u.company_name || u.email || 'بدون اسم',
           company: u.company_name || '',
@@ -1628,34 +1018,6 @@ const App = {
     </div>`;
   },
 
-  /* ═══════════ FETCH ALL WITH PAGINATION ═══════════ */
-  async fetchAllData(table, fields = '*', filters = null, order = null) {
-    const PAGE_SIZE = 1000;
-    const MAX_PAGES = 100;
-    let allData = [];
-    let from = 0;
-    let pageCount = 0;
-    
-    while (pageCount < MAX_PAGES) {
-      let q = supabaseClient.from(table).select(fields).range(from, from + PAGE_SIZE - 1);
-      if (order) q = q.order(order.column, { ascending: order.ascending ?? false });
-      if (filters && typeof filters === 'function') q = filters(q);
-      
-      const { data, error } = await q;
-      if (error) throw error;
-      if (!data || !data.length) break;
-      
-      allData = allData.concat(data);
-      pageCount++;
-      
-      if (data.length < PAGE_SIZE) break;
-      from += PAGE_SIZE;
-    }
-    
-    console.log(`✅ ${table}: تم تحميل ${allData.length} صف في ${pageCount} صفحة`);
-    return allData;
-  },
-
   /* ═══════════ LOAD ALL ═══════════ */
   async loadAll() {
     await this.buildUserCache();
@@ -1664,13 +1026,7 @@ const App = {
   },
 
   async loadNavCounts() {
-    const tables = [
-      ['blog_posts', 'navCountArticles'],
-      ['ticker_news', 'navCountTicker'],
-      ['products', 'navCountProducts'],
-      ['profiles', 'navCountUsers'],
-      ['purchase_requests', 'navCountRfqs']
-    ];
+    const tables = [['blog_posts','navCountArticles'],['ticker_news','navCountTicker'],['products','navCountProducts'],['profiles','navCountUsers'],['purchase_requests','navCountRfqs']];
     for (const [t, id] of tables) {
       try {
         const { count } = await supabaseClient.from(t).select('id', { count: 'exact', head: true });
@@ -1763,19 +1119,15 @@ const App = {
       const type = document.getElementById('userTypeFilter')?.value || '';
       const verified = document.getElementById('userVerifiedFilter')?.value || '';
       const suspended = document.getElementById('userSuspendedFilter')?.value || '';
-      
-      const profileFields = 'id, full_name, email, phone, whatsapp, company_name, city, user_type, avatar_url, is_verified, is_suspended, is_admin, login_count, last_login_at, last_seen, created_at, updated_at, address, bio, admin_notes';
-      
-      const data = await this.fetchAllData('profiles', profileFields, (q) => {
-        if (type) q = q.eq('user_type', type);
-        if (verified === 'true') q = q.eq('is_verified', true);
-        if (verified === 'false') q = q.eq('is_verified', false);
-        if (suspended === 'true') q = q.eq('is_suspended', true);
-        if (suspended === 'false') q = q.eq('is_suspended', false);
-        if (search) q = q.or(`full_name.ilike.%${search}%,email.ilike.%${search}%,company_name.ilike.%${search}%,phone.ilike.%${search}%,whatsapp.ilike.%${search}%`);
-        return q;
-      }, { column: 'created_at', ascending: false });
-      
+      let q = supabaseClient.from('profiles').select('id, full_name, email, phone, whatsapp, company_name, city, user_type, avatar_url, is_verified, is_suspended, is_admin, login_count, last_login_at, last_seen, created_at, updated_at, address, bio, admin_notes').order('created_at', { ascending: false }).limit(500);
+      if (type) q = q.eq('user_type', type);
+      if (verified === 'true') q = q.eq('is_verified', true);
+      if (verified === 'false') q = q.eq('is_verified', false);
+      if (suspended === 'true') q = q.eq('is_suspended', true);
+      if (suspended === 'false') q = q.eq('is_suspended', false);
+      if (search) q = q.or(`full_name.ilike.%${search}%,email.ilike.%${search}%,company_name.ilike.%${search}%,phone.ilike.%${search}%,whatsapp.ilike.%${search}%`);
+      const { data, error } = await q;
+      if (error) throw error;
       this.state.users = data || [];
       this.state.users.forEach(u => {
         this.state.userCache[u.id] = {
@@ -1784,9 +1136,9 @@ const App = {
           type: u.user_type || '', avatar: u.avatar_url || '', verified: u.is_verified
         };
       });
-      document.getElementById('navCountUsers').textContent = data.length;
+      document.getElementById('navCountUsers').textContent = data?.length || 0;
       this.renderUsers();
-    } catch (e) { wrap.innerHTML = `<div class="empty-state"><span class="emoji">⚠️</span><h3>خطأ</h3><p>${this.esc(e.message)}</p></div>`; }
+    } catch (e) { wrap.innerHTML = `<div class="empty-state"><span class="emoji">⚠️</span><h3>خطأ</h3><p>${e.message}</p></div>`; }
   },
 
   renderUsers() {
@@ -1795,7 +1147,7 @@ const App = {
     const typeLabel = { supplier: 'مورد', buyer: 'مشتري', admin: 'مدير' };
     const typeBadge = { supplier: 'badge-success', buyer: 'badge-info', admin: 'badge-danger' };
     wrap.innerHTML = `<div class="table-wrap"><table>
-      <thead><tr><th>المستخدم</th><th>البريد</th><th>الهاتف</th><th>النوع</th><th>التوثيق</th><th>الحالة</th><th>آخر ظهور</th><th>إجراءات</th></tr></thead>
+      <thead><tr><th>المستخدم</th><th>البريد الإلكتروني</th><th>الهاتف</th><th>النوع</th><th>حالة التوثيق</th><th>الحالة</th><th>آخر ظهور</th><th>إجراءات</th></tr></thead>
       <tbody>${this.state.users.map(u => `<tr>
         <td><div class="td-title">${this.esc(u.full_name || 'بدون اسم')}</div><div class="td-muted">${this.esc(u.company_name || u.city || '')}</div></td>
         <td class="td-muted" style="font-size:11.5px">${this.esc(u.email || '—')}</td>
@@ -1866,7 +1218,9 @@ const App = {
     if (!this.state.currentUser) return;
     const notes = document.getElementById('adminNotesInput')?.value || '';
     try {
-      const { error } = await supabaseClient.from('profiles').update({ admin_notes: notes, updated_at: new Date().toISOString() }).eq('id', this.state.currentUser.id);
+      const { error } = await supabaseClient.from('profiles')
+        .update({ admin_notes: notes, updated_at: new Date().toISOString() })
+        .eq('id', this.state.currentUser.id);
       if (error) throw error;
       this.showToast('success', 'تم الحفظ ✅');
       this.closeModal('userModal');
@@ -1914,6 +1268,7 @@ const App = {
     navigator.clipboard.writeText(v).then(() => this.showToast('success', 'تم النسخ ✅'));
   },
 
+  /* ✅ تغيير كلمة السر عبر Edge Function */
   async saveNewPassword() {
     if (!this.state.currentUser) return;
     const newPass = document.getElementById('newPassInput').value.trim();
@@ -1924,42 +1279,49 @@ const App = {
     if (btn) { btn.disabled = true; btn.textContent = '⏳...'; }
 
     try {
-      await callAdminEdge('change_password', { userId: this.state.currentUser.id, newPassword: newPass });
-      this.showToast('success', 'تم تغيير كلمة المرور');
+      await callAdminEdge('change_password', {
+        userId: this.state.currentUser.id,
+        newPassword: newPass
+      });
+      this.showToast('success', 'تم تغيير كلمة المرور', 'تم تحديث بيانات تسجيل الدخول.');
       this.closeModal('passModal');
       await this.loadUsers();
     } catch (e) {
-      this.showToast('error', 'تعذر التغيير', e.message);
+      this.showToast('error', 'تعذر تغيير كلمة المرور', e.message);
     } finally {
       if (btn) { btn.disabled = false; btn.textContent = oldTxt || '💾 حفظ'; }
     }
   },
 
   confirmDeleteUser(id, name) {
-    document.getElementById('confirmMessage').textContent = `هل أنت متأكد من حذف "${name}"؟`;
+    document.getElementById('confirmMessage').textContent = `هل أنت متأكد من حذف "${name}"؟ سيتم الحذف من auth.users ومن profiles نهائياً.`;
     document.getElementById('confirmYes').onclick = () => this.deleteUser(id);
     this.openModal('confirmModal');
   },
 
+  /* ✅ حذف المستخدم عبر Edge Function */
   async deleteUser(id) {
     const btn = document.getElementById('confirmYes');
     const oldTxt = btn?.textContent;
     if (btn) { btn.disabled = true; btn.textContent = '⏳...'; }
 
     try {
-      await callAdminEdge('delete_user', { userId: id });
-      this.showToast('success', 'تم الحذف 🗑️');
+      const res = await callAdminEdge('delete_user', { userId: id });
+      this.showToast('success', 'تم الحذف 🗑️', 'تم الحذف من auth.users ومن profiles');
       this.closeModal('confirmModal');
       this.closeModal('userModal');
       await this.loadUsers();
     } catch (e) {
+      // Fallback: احذف من profiles فقط
       try {
         await supabaseClient.from('profiles').delete().eq('id', id);
-        this.showToast('warning', 'تم الحذف من profiles فقط', e.message);
+        this.showToast('warning', 'تم الحذف من profiles فقط', 'السبب: ' + e.message);
         this.closeModal('confirmModal');
         this.closeModal('userModal');
         await this.loadUsers();
-      } catch (e2) { this.showToast('error', 'فشل الحذف', e.message); }
+      } catch (e2) {
+        this.showToast('error', 'فشل الحذف', e.message);
+      }
     } finally {
       if (btn) { btn.disabled = false; btn.textContent = oldTxt || 'نعم، تأكيد'; }
     }
@@ -1970,8 +1332,9 @@ const App = {
     this.confirmDeleteUser(this.state.currentUser.id, this.state.currentUser.full_name || this.state.currentUser.email);
   },
 
-  /* ═══════════ BROADCAST ═══════════ */
+  /* ═══════════ BROADCAST NOTIFICATION ═══════════ */
   async openBroadcastNotifModal() {
+    // Reset
     document.querySelectorAll('#notifTargetSelector .target-option').forEach(o => o.classList.remove('active'));
     document.querySelector('#notifTargetSelector .target-option[data-target="all"]').classList.add('active');
     this.state.notifTarget = 'all';
@@ -1980,12 +1343,16 @@ const App = {
     document.getElementById('bcNotifMessage').value = '';
     document.getElementById('bcNotifType').value = 'admin_broadcast';
 
+    // Load users in selector
     const sel = document.getElementById('notifSpecificUser');
     if (!this.state.users.length) {
       const { data } = await supabaseClient.from('profiles').select('id, full_name, email, user_type').limit(1000);
       this.state.users = data || [];
     }
-    sel.innerHTML = '<option value="">اختر مستخدم</option>' + this.state.users.map(u => `<option value="${u.id}">${this.esc(u.full_name || u.email)} (${u.user_type || ''})</option>`).join('');
+    sel.innerHTML = '<option value="">اختر مستخدم</option>' + this.state.users.map(u =>
+      `<option value="${u.id}">${this.esc(u.full_name || u.email)} (${u.user_type || ''})</option>`
+    ).join('');
+
     this.openModal('broadcastNotifModal');
   },
 
@@ -1995,24 +1362,40 @@ const App = {
     const message = document.getElementById('bcNotifMessage').value.trim();
     const type = document.getElementById('bcNotifType').value.trim() || 'admin_broadcast';
     const target = this.state.notifTarget;
+
     if (!title) return this.showToast('warning', 'تنبيه', 'العنوان مطلوب');
-    if (target === 'specific' && !document.getElementById('notifSpecificUser').value) return this.showToast('warning', 'تنبيه', 'اختر المستخدم');
+    if (target === 'specific') {
+      const uid = document.getElementById('notifSpecificUser').value;
+      if (!uid) return this.showToast('warning', 'تنبيه', 'اختر المستخدم');
+    }
 
     const oldTxt = btn?.textContent;
-    if (btn) { btn.disabled = true; btn.textContent = '⏳...'; }
+    if (btn) { btn.disabled = true; btn.textContent = '⏳ جاري الإرسال...'; }
 
     try {
-      const params = { p_target: target, p_title: title, p_message: message || null, p_type: type };
-      if (target === 'specific') params.p_specific_user_id = document.getElementById('notifSpecificUser').value;
+      const params = {
+        p_target: target,
+        p_title: title,
+        p_message: message || null,
+        p_type: type
+      };
+      if (target === 'specific') {
+        params.p_specific_user_id = document.getElementById('notifSpecificUser').value;
+      }
       const { data, error } = await supabaseClient.rpc('admin_broadcast_notification', params);
       if (error) throw error;
-      this.showToast('success', 'تم الإرسال ✅', `${data || 0} إشعار`);
+
+      this.showToast('success', 'تم الإرسال ✅', `تم إرسال ${data || 0} إشعار`);
       this.closeModal('broadcastNotifModal');
       await this.loadNotifications();
-    } catch (e) { this.showToast('error', 'فشل', e.message); }
-    finally { if (btn) { btn.disabled = false; btn.textContent = oldTxt || '📤 إرسال'; } }
+    } catch (e) {
+      this.showToast('error', 'فشل', e.message);
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = oldTxt || '📤 إرسال'; }
+    }
   },
 
+  /* ═══════════ BROADCAST MESSAGE ═══════════ */
   openBroadcastMessageModal() {
     document.querySelectorAll('#msgTargetSelector .target-option').forEach(o => o.classList.remove('active'));
     document.querySelector('#msgTargetSelector .target-option[data-target="all"]').classList.add('active');
@@ -2025,48 +1408,62 @@ const App = {
     const btn = document.getElementById('bcMsgSendBtn');
     const text = document.getElementById('bcMsgText').value.trim();
     if (!text) return this.showToast('warning', 'تنبيه', 'اكتب نص الرسالة');
+
     const oldTxt = btn?.textContent;
-    if (btn) { btn.disabled = true; btn.textContent = '⏳...'; }
+    if (btn) { btn.disabled = true; btn.textContent = '⏳ جاري الإرسال...'; }
+
     try {
-      const { data, error } = await supabaseClient.rpc('admin_broadcast_message', { p_target: this.state.msgTarget, p_message: text });
+      const { data, error } = await supabaseClient.rpc('admin_broadcast_message', {
+        p_target: this.state.msgTarget,
+        p_message: text
+      });
       if (error) throw error;
-      this.showToast('success', 'تم الإرسال ✅', `${data || 0} رسالة`);
+      this.showToast('success', 'تم الإرسال ✅', `تم إرسال ${data || 0} رسالة`);
       this.closeModal('broadcastMsgModal');
       await this.loadMessages();
-    } catch (e) { this.showToast('error', 'فشل', e.message); }
-    finally { if (btn) { btn.disabled = false; btn.textContent = oldTxt || '📤 إرسال'; } }
+    } catch (e) {
+      this.showToast('error', 'فشل', e.message);
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = oldTxt || '📤 إرسال'; }
+    }
   },
 
   /* ═══════════ EXPORT ═══════════ */
-  downloadExcel(rows, filename) {
-    if (!rows || !rows.length) return this.showToast('warning', 'تنبيه', 'لا يوجد بيانات');
-    const ws = XLSX.utils.json_to_sheet(rows);
-    const colWidths = Object.keys(rows[0] || {}).map(key => {
-      let maxLen = key.length;
-      rows.forEach(r => {
-        const val = String(r[key] || '');
-        val.split('\n').forEach(line => {
-          if (line.length > maxLen) maxLen = Math.min(line.length, 50);
-        });
-      });
-      return { wch: maxLen + 2 };
-    });
-    ws['!cols'] = colWidths;
-    const wb = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(wb, ws, 'Data');
-    XLSX.writeFile(wb, `${filename}-${new Date().toISOString().slice(0,10)}.xlsx`);
+  exportUsers() {
+    if (!this.state.users.length) return this.showToast('warning', 'تنبيه', 'لا يوجد بيانات');
+    const rows = this.state.users.map(u => ({
+      'ID': u.id,
+      'الاسم الكامل': u.full_name || '',
+      'الإيميل': u.email || '',
+      'الهاتف': u.phone || '',
+      'واتساب': u.whatsapp || '',
+      'الشركة': u.company_name || '',
+      'المدينة': u.city || '',
+      'العنوان': u.address || '',
+      'النوع': u.user_type || '',
+      'موثّق': u.is_verified ? 'نعم' : 'لا',
+      'معلّق': u.is_suspended ? 'نعم' : 'لا',
+      'Admin': u.is_admin ? 'نعم' : 'لا',
+      'عدد الدخول': u.login_count || 0,
+      'آخر دخول': u.last_login_at ? this.fmtDate(u.last_login_at, true) : '',
+      'تاريخ التسجيل': u.created_at ? this.fmtDate(u.created_at) : '',
+      'ملاحظات': u.admin_notes || ''
+    }));
+    this.downloadExcel(rows, 'chemato-users');
+    this.showToast('success', 'تم التصدير ✅');
   },
 
   async exportData(table) {
     try {
       const profileFields = 'id, full_name, email, phone, whatsapp, company_name, city, user_type, avatar_url, is_verified, is_suspended, is_admin, login_count, last_login_at, last_seen, created_at, updated_at, address, bio, admin_notes';
-      const data = await this.fetchAllData(table, table === 'profiles' ? profileFields : '*', null, { column: 'created_at', ascending: false });
-      if (!data.length) return this.showToast('warning', 'تنبيه', 'لا يوجد بيانات');
+      const { data, error } = await supabaseClient.from(table).select(table === 'profiles' ? profileFields : '*').limit(5000);
+      if (error) throw error;
+      if (!data?.length) return this.showToast('warning', 'تنبيه', 'لا يوجد بيانات');
       const rows = data.map(row => {
         const out = {};
         Object.keys(row).forEach(k => {
           let v = row[k];
-          if (v === null || v === undefined) v = '';
+          if (v === null) v = '';
           else if (typeof v === 'object') v = JSON.stringify(v);
           out[k] = v;
         });
@@ -2077,32 +1474,14 @@ const App = {
     } catch (e) { this.showToast('error', 'فشل التصدير', e.message); }
   },
 
-  exportUsers() {
-    if (!this.state.users.length) return this.showToast('warning', 'تنبيه', 'لا يوجد بيانات');
-    const rows = this.state.users.map(u => ({
-      'ID': u.id, 'الاسم الكامل': u.full_name || '', 'الإيميل': u.email || '',
-      'الهاتف': u.phone || '', 'واتساب': u.whatsapp || '',
-      'الشركة': u.company_name || '', 'المدينة': u.city || '', 'العنوان': u.address || '',
-      'النوع': u.user_type || '', 'موثّق': u.is_verified ? 'نعم' : 'لا',
-      'معلق': u.is_suspended ? 'نعم' : 'لا', 'Admin': u.is_admin ? 'نعم' : 'لا',
-      'عدد الدخول': u.login_count || 0,
-      'آخر دخول': u.last_login_at ? this.fmtDate(u.last_login_at, true) : '',
-      'تاريخ التسجيل': u.created_at ? this.fmtDate(u.created_at) : '',
-      'ملاحظات': u.admin_notes || ''
-    }));
-    this.downloadExcel(rows, 'chemato-users');
-    this.showToast('success', 'تم التصدير ✅');
-  },
-
   async exportAll() {
     const tables = ['profiles', 'products', 'purchase_requests', 'offers', 'quotes', 'messages', 'reviews', 'supplier_contacts', 'notifications', 'follows', 'favorites', 'blog_posts', 'ticker_news', 'analytics_events'];
     const profileFields = 'id, full_name, email, phone, whatsapp, company_name, city, user_type, avatar_url, is_verified, is_suspended, is_admin, login_count, last_login_at, last_seen, created_at, updated_at, address, bio, admin_notes';
     try {
-      this.showToast('info', '⏳', 'جاري التصدير الكامل...');
       const wb = XLSX.utils.book_new();
       for (const t of tables) {
         try {
-          const data = await this.fetchAllData(t, t === 'profiles' ? profileFields : '*', null, { column: 'created_at', ascending: false });
+          const { data } = await supabaseClient.from(t).select(t === 'profiles' ? profileFields : '*').limit(5000);
           if (data?.length) {
             const rows = data.map(row => {
               const out = {};
@@ -2117,11 +1496,18 @@ const App = {
             const ws = XLSX.utils.json_to_sheet(rows);
             XLSX.utils.book_append_sheet(wb, ws, t.slice(0, 30));
           }
-        } catch (err) { console.warn(`Export ${t} failed:`, err); }
+        } catch {}
       }
       XLSX.writeFile(wb, `chemato-full-backup-${new Date().toISOString().slice(0,10)}.xlsx`);
       this.showToast('success', 'تم التصدير الكامل ✅');
     } catch (e) { this.showToast('error', 'فشل', e.message); }
+  },
+
+  downloadExcel(rows, filename) {
+    const ws = XLSX.utils.json_to_sheet(rows);
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, 'Data');
+    XLSX.writeFile(wb, `${filename}-${new Date().toISOString().slice(0,10)}.xlsx`);
   },
 
   /* ═══════════ ARTICLES ═══════════ */
@@ -2197,7 +1583,6 @@ const App = {
 
   renderTags() {
     const wrap = document.getElementById('artTagsWrap');
-    if (!wrap) return;
     const input = document.getElementById('artTagsInput');
     wrap.querySelectorAll('.tag-chip').forEach(c => c.remove());
     this.state.artTags.forEach((tag, i) => {
@@ -2211,11 +1596,7 @@ const App = {
   removeTag(i) { this.state.artTags.splice(i, 1); this.renderTags(); },
 
   slugify(t) {
-    return t.toString().trim().toLowerCase()
-      .replace(/[\s_]+/g, '-')
-      .replace(/[^\w\u0600-\u06FF-]/g, '')
-      .replace(/-+/g, '-')
-      .replace(/^-|-$/g, '') || 'article-' + Date.now();
+    return t.toString().trim().toLowerCase().replace(/[\s_]+/g, '-').replace(/[^\w\u0600-\u06FF-]/g, '').replace(/-+/g, '-').replace(/^-|-$/g, '') || 'article-' + Date.now();
   },
 
   async saveArticle() {
@@ -2224,35 +1605,23 @@ const App = {
     let slug = document.getElementById('artSlug').value.trim();
     if (!title) return this.showToast('warning', 'تنبيه', 'العنوان مطلوب');
     if (!slug) slug = this.slugify(title);
-    
-    btn.disabled = true; btn.textContent = '⏳ معالجة الصورة...';
-    
+    const payload = {
+      title, slug,
+      excerpt: document.getElementById('artExcerpt').value.trim() || null,
+      content: document.getElementById('artContent').value.trim() || null,
+      image_url: document.getElementById('artImageUrl').value.trim() || null,
+      author_name: document.getElementById('artAuthorName').value.trim() || null,
+      category: document.getElementById('artCategory').value.trim() || 'عام',
+      tags: this.state.artTags,
+      status: document.getElementById('artStatus').value,
+      is_featured: document.getElementById('artIsFeatured').checked,
+      meta_title: document.getElementById('artMetaTitle').value.trim() || null,
+      meta_keywords: document.getElementById('artMetaKeywords').value.trim() || null,
+      meta_description: document.getElementById('artMetaDescription').value.trim() || null,
+      updated_at: new Date().toISOString()
+    };
+    btn.disabled = true; btn.textContent = '⏳...';
     try {
-      // ✅ رفع صورة المقال على Supabase
-      const rawImageUrl = document.getElementById('artImageUrl').value.trim();
-      let imageUrl = null;
-      if (rawImageUrl) {
-        imageUrl = await this.migrateUrlToSupabase(rawImageUrl, 'articles/images');
-      }
-      
-      btn.textContent = '⏳ حفظ...';
-      
-      const payload = {
-        title, slug,
-        excerpt: document.getElementById('artExcerpt').value.trim() || null,
-        content: document.getElementById('artContent').value.trim() || null,
-        image_url: imageUrl,
-        author_name: document.getElementById('artAuthorName').value.trim() || null,
-        category: document.getElementById('artCategory').value.trim() || 'عام',
-        tags: this.state.artTags,
-        status: document.getElementById('artStatus').value,
-        is_featured: document.getElementById('artIsFeatured').checked,
-        meta_title: document.getElementById('artMetaTitle').value.trim() || null,
-        meta_keywords: document.getElementById('artMetaKeywords').value.trim() || null,
-        meta_description: document.getElementById('artMetaDescription').value.trim() || null,
-        updated_at: new Date().toISOString()
-      };
-      
       let error;
       if (this.state.editingIds.article) {
         ({ error } = await supabaseClient.from('blog_posts').update(payload).eq('id', this.state.editingIds.article));
@@ -2274,7 +1643,8 @@ const App = {
     const wrap = document.getElementById('tickerList');
     wrap.innerHTML = '<div class="loader"><div class="spinner"></div></div>';
     try {
-      const { data, error } = await supabaseClient.from('ticker_news').select('*').order('priority', { ascending: false }).order('display_order').order('created_at', { ascending: false });
+      const { data, error } = await supabaseClient.from('ticker_news').select('*')
+        .order('priority', { ascending: false }).order('display_order').order('created_at', { ascending: false });
       if (error) throw error;
       this.state.ticker = data || [];
       document.getElementById('navCountTicker').textContent = data?.length || 0;
@@ -2378,1064 +1748,93 @@ const App = {
     } catch (e) { this.showToast('error', 'خطأ', e.message); await this.loadTicker(); }
   },
 
-  /* ═══════════════════════════════════════════════════════
-     PRODUCTS
-     ═══════════════════════════════════════════════════════ */
+  /* ═══════════ PRODUCTS ═══════════ */
   async loadProducts() {
     const wrap = document.getElementById('productsList');
     wrap.innerHTML = '<div class="loader"><div class="spinner"></div></div>';
-    
     try {
-      if (!this.state.productSuppliers.length) await this.loadProductSuppliers();
-      if (!this.state.productCategories.length) await this.loadProductCategories();
-
-      const f = this.state.productFilters;
-      const data = await this.fetchAllData('products', '*', (q) => {
-        if (f.status) q = q.eq('status', f.status);
-        if (f.featured === 'true') q = q.eq('is_featured', true);
-        if (f.featured === 'false') q = q.eq('is_featured', false);
-        if (f.stock) q = q.eq('stock_status', f.stock);
-        if (f.supplier) q = q.eq('supplier_id', f.supplier);
-        if (f.category) q = q.eq('category_id', f.category);
-        if (f.search) q = q.or(`name.ilike.%${f.search}%,cas_number.ilike.%${f.search}%,description.ilike.%${f.search}%`);
-        return q;
-      }, { column: 'created_at', ascending: false });
-      
-      this.state.products = data;
-      document.getElementById('navCountProducts').textContent = data.length;
-      document.getElementById('productsCounter').textContent = `${data.length} منتج`;
-      
-      this.renderProductStats();
+      const search = (document.getElementById('prodSearch')?.value || '').trim();
+      const status = document.getElementById('prodStatusFilter')?.value || '';
+      const featured = document.getElementById('prodFeaturedFilter')?.value || '';
+      let q = supabaseClient.from('products').select('*').order('created_at', { ascending: false }).limit(300);
+      if (status) q = q.eq('status', status);
+      if (featured === 'true') q = q.eq('is_featured', true);
+      if (featured === 'false') q = q.eq('is_featured', false);
+      if (search) q = q.or(`name.ilike.%${search}%,category.ilike.%${search}%`);
+      const { data, error } = await q;
+      if (error) throw error;
+      this.state.products = data || [];
+      document.getElementById('navCountProducts').textContent = data?.length || 0;
       this.renderProducts();
-    } catch (e) {
-      console.error('loadProducts error:', e);
-      wrap.innerHTML = `<div class="empty-state"><span class="emoji">⚠️</span><h3>خطأ</h3><p>${this.esc(e.message)}</p></div>`;
-    }
-  },
-
-  async loadProductSuppliers() {
-    try {
-      const { data } = await supabaseClient.from('profiles')
-        .select('id, full_name, company_name, email')
-        .eq('user_type', 'supplier')
-        .order('full_name')
-        .limit(2000);
-      
-      this.state.productSuppliers = data || [];
-      
-      const filterSel = document.getElementById('prodSupplierFilter');
-      if (filterSel) {
-        filterSel.innerHTML = '<option value="">كل الموردين</option>' + 
-          this.state.productSuppliers.map(s => `<option value="${s.id}">${this.esc(s.company_name || s.full_name || s.email)}</option>`).join('');
-      }
-      
-      const modalSel = document.getElementById('prdFullSupplier');
-      if (modalSel) {
-        modalSel.innerHTML = '<option value="">— اختر مورد —</option>' + 
-          this.state.productSuppliers.map(s => `<option value="${s.id}">${this.esc(s.company_name || s.full_name || s.email)}</option>`).join('');
-      }
-      
-      const csvSel = document.getElementById('csvSupplierSelect');
-      if (csvSel) {
-        csvSel.innerHTML = '<option value="">— اختر مورد —</option>' + 
-          this.state.productSuppliers.map(s => `<option value="${s.id}">${this.esc(s.company_name || s.full_name || s.email)}</option>`).join('');
-      }
-    } catch (e) { console.warn('Failed to load suppliers:', e); }
-  },
-
-  async loadProductCategories() {
-    try {
-      const { data } = await supabaseClient.from('categories').select('id, name, icon').order('display_order').limit(500);
-      this.state.productCategories = data || [];
-      
-      const filterSel = document.getElementById('prodCategoryFilter');
-      if (filterSel) {
-        filterSel.innerHTML = '<option value="">كل الفئات</option>' + 
-          this.state.productCategories.map(c => `<option value="${c.id}">${c.icon || '📦'} ${this.esc(c.name)}</option>`).join('');
-      }
-      
-      const modalSel = document.getElementById('prdFullCategory');
-      if (modalSel) {
-        modalSel.innerHTML = '<option value="">اختر فئة</option>' + 
-          this.state.productCategories.map(c => `<option value="${c.id}">${c.icon || '📦'} ${this.esc(c.name)}</option>`).join('');
-      }
-      
-      const { data: subs } = await supabaseClient.from('subcategories').select('id, name, category_id').limit(1000);
-      this.state.productSubcategories = subs || [];
-      this.updateSubcategorySelect();
-    } catch (e) { console.warn('Failed to load categories:', e); }
-  },
-
-  updateSubcategorySelect(categoryId = null) {
-    const sel = document.getElementById('prdFullSubcategory');
-    if (!sel) return;
-    const catId = categoryId || document.getElementById('prdFullCategory')?.value;
-    const subs = catId ? this.state.productSubcategories.filter(s => s.category_id === catId) : this.state.productSubcategories;
-    sel.innerHTML = '<option value="">اختر تصنيف فرعي</option>' + subs.map(s => `<option value="${s.id}">${this.esc(s.name)}</option>`).join('');
-  },
-
-  renderProductStats() {
-    const products = this.state.products;
-    const total = products.length;
-    const active = products.filter(p => p.status === 'active').length;
-    const featured = products.filter(p => p.is_featured).length;
-    const totalViews = products.reduce((s, p) => s + (p.views_count || 0), 0);
-    const outOfStock = products.filter(p => p.stock_status === 'out_of_stock').length;
-    const available = products.filter(p => p.stock_status === 'available').length;
-    const withImages = products.filter(p => p.image_url && p.image_url.includes('supabase.co/storage')).length;
-    const withMsds = products.filter(p => p.msds_url || p.sds_url).length;
-
-    document.getElementById('productStats').innerHTML = `
-      <div class="stat-card"><div class="stat-icon blue">📦</div><div class="stat-info"><div class="stat-value">${total.toLocaleString('ar-EG')}</div><div class="stat-label">إجمالي المنتجات</div></div></div>
-      <div class="stat-card"><div class="stat-icon green">✅</div><div class="stat-info"><div class="stat-value">${active.toLocaleString('ar-EG')}</div><div class="stat-label">منتجات نشطة</div></div></div>
-      <div class="stat-card"><div class="stat-icon purple">⭐</div><div class="stat-info"><div class="stat-value">${featured.toLocaleString('ar-EG')}</div><div class="stat-label">منتجات مميزة</div></div></div>
-      <div class="stat-card"><div class="stat-icon orange">👁️</div><div class="stat-info"><div class="stat-value">${totalViews.toLocaleString('ar-EG')}</div><div class="stat-label">إجمالي المشاهدات</div></div></div>
-      <div class="stat-card"><div class="stat-icon red">⚠️</div><div class="stat-info"><div class="stat-value">${outOfStock.toLocaleString('ar-EG')}</div><div class="stat-label">غير متوفر</div></div></div>
-      <div class="stat-card"><div class="stat-icon teal">📊</div><div class="stat-info"><div class="stat-value">${available.toLocaleString('ar-EG')}</div><div class="stat-label">متوفر</div></div></div>
-      <div class="stat-card"><div class="stat-icon green">🖼️</div><div class="stat-info"><div class="stat-value">${withImages.toLocaleString('ar-EG')}</div><div class="stat-label">صور على Supabase</div></div></div>
-      <div class="stat-card"><div class="stat-icon blue">📄</div><div class="stat-info"><div class="stat-value">${withMsds.toLocaleString('ar-EG')}</div><div class="stat-label">بها MSDS/SDS</div></div></div>
-    `;
+    } catch (e) { wrap.innerHTML = `<div class="empty-state"><span class="emoji">⚠️</span><h3>خطأ</h3><p>${e.message}</p></div>`; }
   },
 
   renderProducts() {
     const wrap = document.getElementById('productsList');
-    if (!this.state.products.length) {
-      return wrap.innerHTML = `<div class="empty-state"><span class="emoji">📦</span><h3>لا توجد منتجات مطابقة</h3><button class="btn btn-primary" onclick="App.openProductCreateModal()">➕ إضافة منتج جديد</button></div>`;
-    }
-    
+    if (!this.state.products.length) return wrap.innerHTML = `<div class="empty-state"><span class="emoji">📦</span><h3>لا توجد منتجات</h3></div>`;
     const sb = { active: 'badge-success', hidden: 'badge-gray', sold: 'badge-warning' };
     const sl = { active: 'نشط', hidden: 'مخفي', sold: 'مباع' };
-    const stockB = { available: 'badge-success', limited: 'badge-warning', out_of_stock: 'badge-danger', discontinued: 'badge-gray' };
-    const stockL = { available: 'متوفر', limited: 'محدود', out_of_stock: 'غير متوفر', discontinued: 'متوقف' };
-    
-    const allSelected = this.state.products.length > 0 && this.state.products.every(p => this.state.selectedProductIds.has(p.id));
-    
     wrap.innerHTML = `<div class="table-wrap"><table>
-      <thead><tr>
-        <th style="width:40px"><input type="checkbox" class="row-checkbox" id="selectAllProducts" ${allSelected ? 'checked' : ''} onchange="App.toggleSelectAll(this.checked)"></th>
-        <th>المنتج</th>
-        <th>المورد</th>
-        <th>الفئة</th>
-        <th>السعر</th>
-        <th>الحالة</th>
-        <th>المخزون</th>
-        <th>مميز</th>
-        <th>مشاهدات</th>
-        <th>ملفات</th>
-        <th>إجراءات</th>
-      </tr></thead>
+      <thead><tr><th>المنتج</th><th>المورد</th><th>الفئة</th><th>الحالة</th><th>مميز</th><th>مشاهدات</th><th>تقييم</th><th>إجراءات</th></tr></thead>
       <tbody>${this.state.products.map(p => {
-        const isSelected = this.state.selectedProductIds.has(p.id);
-        const isSupabase = p.image_url && p.image_url.includes('supabase.co/storage');
-        const displayUrl = isSupabase ? p.image_url : convertGoogleDriveUrl(p.image_url);
-        const thumb = displayUrl 
-          ? `<img src="${this.esc(displayUrl)}" class="prod-thumb" onerror="this.outerHTML='<div class=\\'prod-thumb-placeholder\\'>🧪</div>'">`
-          : '<div class="prod-thumb-placeholder">🧪</div>';
-        const hasMsds = p.msds_url || p.sds_url;
-        const imgStatus = isSupabase ? '☁️' : (p.image_url ? '🔗' : '❌');
-        
-        return `<tr class="${isSelected ? 'row-selected' : ''}">
-          <td><input type="checkbox" class="row-checkbox" data-pid="${p.id}" ${isSelected ? 'checked' : ''} onchange="App.toggleProductSelect('${p.id}', this.checked)"></td>
-          <td>
-            <div style="display:flex; align-items:center; gap:10px">
-              ${thumb}
-              <div style="min-width:0">
-                <div class="td-title" title="${this.esc(p.name)}">${this.esc(p.name)}</div>
-                <div class="td-muted">${p.cas_number ? 'CAS: ' + this.esc(p.cas_number) : '—'}</div>
-              </div>
-            </div>
-          </td>
+        const v = Math.max(p.views || 0, p.views_count || 0);
+        return `<tr>
+          <td><div class="td-title">${this.esc(p.name)}</div><div class="td-muted">${this.esc(p.cas_number || '')}</div></td>
           <td>${this.userChip(p.supplier_id)}</td>
           <td><span class="badge badge-info">${this.esc(p.category || '—')}</span></td>
-          <td><strong>${p.price ? Number(p.price).toLocaleString('ar-EG') : '—'}</strong> <span class="td-muted">${this.esc(p.unit || '')}</span></td>
           <td><span class="badge ${sb[p.status] || 'badge-gray'}">${sl[p.status] || p.status}</span></td>
-          <td><span class="badge ${stockB[p.stock_status] || 'badge-gray'}">${stockL[p.stock_status] || '—'}</span></td>
-          <td><label class="toggle"><input type="checkbox" ${p.is_featured ? 'checked' : ''} onchange="App.toggleProductFeatured('${p.id}', this.checked)"><span class="slider"></span></label></td>
-          <td class="td-muted">👁️ ${(p.views_count || 0).toLocaleString('ar-EG')}</td>
-          <td title="${isSupabase ? 'صورة على Supabase' : 'صورة خارجية'}">${imgStatus} ${hasMsds ? '📄' : ''}</td>
+          <td><label class="toggle"><input type="checkbox" ${p.is_featured ? 'checked' : ''} onchange="App.toggleFeatured('${p.id}', this.checked)"><span class="slider"></span></label></td>
+          <td class="td-muted">👁️ ${v.toLocaleString('ar-EG')}</td>
+          <td class="td-muted">⭐ ${(p.avg_rating || 0).toFixed(1)}</td>
           <td><div class="td-actions">
-            <button class="btn btn-outline btn-xs" onclick="App.editProduct('${p.id}')" title="تعديل">✏️</button>
-            <a href="product-details.html?id=${p.id}" target="_blank" class="btn btn-outline btn-xs" title="عرض">👁️</a>
-            <button class="btn btn-danger btn-xs" onclick="App.confirmDelete('product','${p.id}', '${this.escAttr(p.name)}')" title="حذف">🗑️</button>
+            <button class="btn btn-outline btn-xs" onclick="App.editProduct('${p.id}')">✏️</button>
+            <button class="btn btn-danger btn-xs" onclick="App.confirmDelete('product','${p.id}')">🗑️</button>
           </div></td>
         </tr>`;
       }).join('')}</tbody>
     </table></div>`;
-    
-    this.updateBulkBar();
   },
 
-  toggleProductSelect(id, checked) {
-    if (checked) this.state.selectedProductIds.add(id);
-    else this.state.selectedProductIds.delete(id);
-    const row = document.querySelector(`[data-pid="${id}"]`)?.closest('tr');
-    if (row) row.classList.toggle('row-selected', checked);
-    this.updateBulkBar();
-  },
-
-  toggleSelectAll(checked) {
-    this.state.selectedProductIds.clear();
-    if (checked) this.state.products.forEach(p => this.state.selectedProductIds.add(p.id));
-    document.querySelectorAll('[data-pid]').forEach(cb => {
-      cb.checked = checked;
-      cb.closest('tr')?.classList.toggle('row-selected', checked);
-    });
-    this.updateBulkBar();
-  },
-
-  updateBulkBar() {
-    const bar = document.getElementById('bulkActionsBar');
-    const count = this.state.selectedProductIds.size;
-    document.getElementById('selectedCount').textContent = count;
-    bar.classList.toggle('show', count > 0);
-  },
-
-  clearSelection() {
-    this.state.selectedProductIds.clear();
-    document.querySelectorAll('[data-pid]').forEach(cb => {
-      cb.checked = false;
-      cb.closest('tr')?.classList.remove('row-selected');
-    });
-    const selAll = document.getElementById('selectAllProducts');
-    if (selAll) selAll.checked = false;
-    this.updateBulkBar();
-  },
-
-  async bulkChangeStatus(status) {
-    const ids = Array.from(this.state.selectedProductIds);
-    if (!ids.length) return;
-    if (!confirm(`تغيير حالة ${ids.length} منتج إلى "${status}"؟`)) return;
+  async toggleFeatured(id, f) {
     try {
-      const { error } = await supabaseClient.from('products').update({ status, updated_at: new Date().toISOString() }).in('id', ids);
+      const { error } = await supabaseClient.from('products').update({ is_featured: f }).eq('id', id);
       if (error) throw error;
-      this.showToast('success', `تم تحديث ${ids.length} منتج ✅`);
-      this.clearSelection();
-      await this.loadProducts();
-    } catch (e) { this.showToast('error', 'فشل', e.message); }
+      this.showToast('success', f ? '⭐' : 'تم');
+    } catch (e) { this.showToast('error', 'خطأ', e.message); await this.loadProducts(); }
   },
 
-  async bulkFeature(featured) {
-    const ids = Array.from(this.state.selectedProductIds);
-    if (!ids.length) return;
-    try {
-      const { error } = await supabaseClient.from('products').update({ is_featured: featured, updated_at: new Date().toISOString() }).in('id', ids);
-      if (error) throw error;
-      this.showToast('success', `تم ${featured ? 'تمييز' : 'إلغاء تمييز'} ${ids.length} منتج ✅`);
-      this.clearSelection();
-      await this.loadProducts();
-    } catch (e) { this.showToast('error', 'فشل', e.message); }
-  },
-
-  async bulkDelete() {
-    const ids = Array.from(this.state.selectedProductIds);
-    if (!ids.length) return;
-    if (!confirm(`⚠️ هل أنت متأكد من حذف ${ids.length} منتج نهائياً؟`)) return;
-    try {
-      const { error } = await supabaseClient.from('products').delete().in('id', ids);
-      if (error) throw error;
-      this.showToast('success', `تم حذف ${ids.length} منتج 🗑️`);
-      this.clearSelection();
-      await this.loadProducts();
-      await this.loadNavCounts();
-    } catch (e) { this.showToast('error', 'فشل الحذف', e.message); }
-  },
-
-  async toggleProductFeatured(id, featured) {
-    try {
-      const { error } = await supabaseClient.from('products').update({ is_featured: featured, updated_at: new Date().toISOString() }).eq('id', id);
-      if (error) throw error;
-      this.showToast('success', featured ? '⭐ تم التمييز' : 'تم إلغاء التمييز');
-    } catch (e) { 
-      this.showToast('error', 'خطأ', e.message);
-      await this.loadProducts();
-    }
-  },
-
-  resetProductFilters() {
-    document.getElementById('prodSearch').value = '';
-    document.getElementById('prodSupplierFilter').value = '';
-    document.getElementById('prodCategoryFilter').value = '';
-    document.getElementById('prodStatusFilter').value = '';
-    document.getElementById('prodFeaturedFilter').value = '';
-    document.getElementById('prodStockFilter').value = '';
-    this.state.productFilters = { search: '', supplier: '', category: '', status: '', featured: '', stock: '' };
-    this.loadProducts();
-  },
-
-  /* ═══════════ PRODUCT CREATE / EDIT ═══════════ */
-  async openProductCreateModal() {
-    this.state.editingIds.product = null;
-    this.state.extraImages = [];
-    
-    if (!this.state.productSuppliers.length) await this.loadProductSuppliers();
-    if (!this.state.productCategories.length) await this.loadProductCategories();
-    
-    document.getElementById('prdModalTitle').textContent = 'منتج جديد';
-    document.getElementById('prdFullId').value = '';
-    
-    const fields = ['prdFullName', 'prdFullCas', 'prdFullFormula', 'prdFullDescription', 
-                    'prdFullPrice', 'prdFullQuantity', 'prdFullMinOrder', 'prdFullPurity', 
-                    'prdFullGrade', 'prdFullOrigin', 'prdFullPackaging', 'prdFullMolecularWeight',
-                    'prdFullDensity', 'prdFullMelting', 'prdFullBoiling', 'prdFullSolubility',
-                    'prdFullAppearance', 'prdFullHazard', 'prdFullStorage', 'prdFullImageUrl',
-                    'prdFullMsdsUrl', 'prdFullSdsUrl', 'prdFullSubCatText'];
-    fields.forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
-    
-    document.getElementById('prdFullSupplier').value = '';
-    document.getElementById('prdFullCategory').value = '';
-    document.getElementById('prdFullSubcategory').value = '';
-    document.getElementById('prdFullUnit').value = 'كجم';
-    document.getElementById('prdFullStock').value = 'available';
-    document.getElementById('prdFullStatus').value = 'active';
-    document.getElementById('prdFullViews').value = '0';
-    document.getElementById('prdFullViewsCount').value = '0';
-    document.getElementById('prdFullRating').value = '0';
-    document.getElementById('prdFullFeatured').checked = false;
-    document.getElementById('prdFullHidePrice').checked = false;
-    
-    document.getElementById('prdMainImagePreview').innerHTML = '';
-    document.getElementById('prdExtraImagesPreview').innerHTML = '';
-    
-    document.querySelectorAll('[data-prdtab]').forEach(t => t.classList.remove('active'));
-    document.querySelector('[data-prdtab="basic"]').classList.add('active');
-    ['basic', 'chemical', 'media', 'meta'].forEach(t => {
-      const el = document.getElementById(`prdTab-${t}`);
-      if (el) el.style.display = t === 'basic' ? 'block' : 'none';
-    });
-    
-    this.openModal('productFullModal');
-  },
-
-  async editProduct(id) {
-    const p = this.state.products.find(x => x.id === id);
-    if (!p) return;
-    
-    if (!this.state.productSuppliers.length) await this.loadProductSuppliers();
-    if (!this.state.productCategories.length) await this.loadProductCategories();
-    
+  editProduct(id) {
+    const p = this.state.products.find(x => x.id === id); if (!p) return;
     this.state.editingIds.product = id;
-    this.state.extraImages = Array.isArray(p.images) ? [...p.images] : [];
-    
-    document.getElementById('prdModalTitle').textContent = 'تعديل منتج';
-    document.getElementById('prdFullId').value = p.id;
-    document.getElementById('prdFullSupplier').value = p.supplier_id || '';
-    document.getElementById('prdFullName').value = p.name || '';
-    document.getElementById('prdFullCas').value = p.cas_number || '';
-    document.getElementById('prdFullFormula').value = p.formula || '';
-    document.getElementById('prdFullCategory').value = p.category_id || '';
-    this.updateSubcategorySelect(p.category_id);
-    document.getElementById('prdFullSubcategory').value = p.subcategory_id || '';
-    document.getElementById('prdFullDescription').value = p.description || '';
-    document.getElementById('prdFullPrice').value = p.price || '';
-    document.getElementById('prdFullUnit').value = p.unit || 'كجم';
-    document.getElementById('prdFullQuantity').value = p.quantity_available || '';
-    document.getElementById('prdFullMinOrder').value = p.min_order_quantity || '';
-    document.getElementById('prdFullStock').value = p.stock_status || 'available';
-    document.getElementById('prdFullStatus').value = p.status || 'active';
-    document.getElementById('prdFullPurity').value = p.purity || '';
-    document.getElementById('prdFullGrade').value = p.grade || '';
-    document.getElementById('prdFullOrigin').value = p.origin_country || '';
-    document.getElementById('prdFullPackaging').value = p.packaging || '';
-    document.getElementById('prdFullMolecularWeight').value = p.molecular_weight || '';
-    document.getElementById('prdFullDensity').value = p.density || '';
-    document.getElementById('prdFullMelting').value = p.melting_point || '';
-    document.getElementById('prdFullBoiling').value = p.boiling_point || '';
-    document.getElementById('prdFullSolubility').value = p.solubility || '';
-    document.getElementById('prdFullAppearance').value = p.appearance || '';
-    document.getElementById('prdFullHazard').value = p.hazard_class || '';
-    document.getElementById('prdFullStorage').value = p.storage_conditions || '';
-    document.getElementById('prdFullImageUrl').value = p.image_url || '';
-    document.getElementById('prdFullMsdsUrl').value = p.msds_url || '';
-    document.getElementById('prdFullSdsUrl').value = p.sds_url || '';
-    document.getElementById('prdFullViews').value = p.views || 0;
-    document.getElementById('prdFullViewsCount').value = p.views_count || 0;
-    document.getElementById('prdFullRating').value = p.avg_rating || 0;
-    document.getElementById('prdFullSubCatText').value = p.sub_category || '';
-    document.getElementById('prdFullFeatured').checked = !!p.is_featured;
-    document.getElementById('prdFullHidePrice').checked = !!p.hide_price;
-    
-    this.renderMainImagePreview(p.image_url);
-    this.renderExtraImagesPreview();
-    
-    document.querySelectorAll('[data-prdtab]').forEach(t => t.classList.remove('active'));
-    document.querySelector('[data-prdtab="basic"]').classList.add('active');
-    ['basic', 'chemical', 'media', 'meta'].forEach(t => {
-      const el = document.getElementById(`prdTab-${t}`);
-      if (el) el.style.display = t === 'basic' ? 'block' : 'none';
-    });
-    
-    this.openModal('productFullModal');
+    document.getElementById('prdId').value = p.id;
+    document.getElementById('prdName').value = p.name || '';
+    document.getElementById('prdStatus').value = p.status || 'active';
+    document.getElementById('prdViews').value = p.views || 0;
+    document.getElementById('prdViewsCount').value = p.views_count || 0;
+    document.getElementById('prdRating').value = p.avg_rating || 0;
+    document.getElementById('prdFeatured').checked = !!p.is_featured;
+    document.getElementById('prdHidePrice').checked = !!p.hide_price;
+    this.openModal('productModal');
   },
 
-  renderMainImagePreview(url) {
-    const wrap = document.getElementById('prdMainImagePreview');
-    if (!url) { wrap.innerHTML = ''; return; }
-    const isSupabase = url.includes('supabase.co/storage');
-    const displayUrl = isSupabase ? url : convertGoogleDriveUrl(url);
-    wrap.innerHTML = `
-      <div style="position:relative; display:inline-block">
-        <img src="${this.esc(displayUrl)}" class="img-preview-main" onerror="this.outerHTML='<div class=\\'info-box warning\\'>⚠️ تعذر تحميل الصورة</div>'">
-        <button type="button" onclick="App.clearMainImage()" style="position:absolute; top:6px; left:6px; width:28px; height:28px; border-radius:50%; background:rgba(231,76,60,.9); color:#fff; border:none; cursor:pointer; font-size:14px">✕</button>
-      </div>
-      ${isSupabase 
-        ? '<div class="info-box green" style="margin-top:8px; font-size:11.5px">✅ الصورة على Supabase Storage</div>'
-        : '<div class="info-box" style="margin-top:8px; font-size:11.5px">💡 عند الحفظ، سيتم رفعها تلقائياً على Supabase</div>'}
-    `;
-  },
-
-  clearMainImage() {
-    document.getElementById('prdFullImageUrl').value = '';
-    document.getElementById('prdMainImagePreview').innerHTML = '';
-  },
-
-  renderExtraImagesPreview() {
-    const wrap = document.getElementById('prdExtraImagesPreview');
-    if (!this.state.extraImages.length) { wrap.innerHTML = ''; return; }
-    wrap.innerHTML = this.state.extraImages.map((url, i) => {
-      const isSupabase = url.includes('supabase.co/storage');
-      const displayUrl = isSupabase ? url : convertGoogleDriveUrl(url);
-      return `
-        <div class="img-preview-item" title="${isSupabase ? 'على Supabase' : 'خارجي'}">
-          <img src="${this.esc(displayUrl)}" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%22100%22%3E%3Crect fill=%22%23fee%22 width=%22100%22 height=%22100%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 fill=%22%23c00%22 font-size=%2212%22%3E⚠️%3C/text%3E%3C/svg%3E'">
-          <button type="button" class="remove-img" onclick="App.removeExtraImage(${i})">✕</button>
-        </div>
-      `;
-    }).join('');
-  },
-
-  addExtraImageFromInput() {
-    const input = document.getElementById('prdExtraImageUrl');
-    const url = input.value.trim();
-    if (!url) return this.showToast('warning', 'تنبيه', 'الصق رابط الصورة أولاً');
-    if (!/^https?:\/\//i.test(url)) return this.showToast('error', 'خطأ', 'الرابط غير صالح');
-    this.state.extraImages.push(url);
-    input.value = '';
-    this.renderExtraImagesPreview();
-    this.showToast('success', 'تمت الإضافة');
-  },
-
-  removeExtraImage(i) {
-    this.state.extraImages.splice(i, 1);
-    this.renderExtraImagesPreview();
-  },
-
-  triggerMainImageUpload() { document.getElementById('prdMainImageFile').click(); },
-  triggerExtraImagesUpload() { document.getElementById('prdExtraImagesFiles').click(); },
-  triggerMsdsUpload() { document.getElementById('prdMsdsFile').click(); },
-  triggerSdsUpload() { document.getElementById('prdSdsFile').click(); },
-
-  async handleMainImageUpload(event) {
-    const file = event.target.files?.[0];
-    if (!file) return;
-    if (!file.type.startsWith('image/')) return this.showToast('error', 'خطأ', 'اختر صورة صحيحة');
-    if (file.size > 5 * 1024 * 1024) return this.showToast('error', 'خطأ', 'حجم الصورة يتجاوز 5MB');
+  async saveProduct() {
+    if (!this.state.editingIds.product) return;
+    const payload = {
+      status: document.getElementById('prdStatus').value,
+      views: parseInt(document.getElementById('prdViews').value) || 0,
+      views_count: parseInt(document.getElementById('prdViewsCount').value) || 0,
+      avg_rating: parseFloat(document.getElementById('prdRating').value) || 0,
+      is_featured: document.getElementById('prdFeatured').checked,
+      hide_price: document.getElementById('prdHidePrice').checked,
+      updated_at: new Date().toISOString()
+    };
     try {
-      this.showToast('info', '⏳', 'جاري رفع الصورة...');
-      const url = await this._uploadBlobToSupabase(file, 'products/images', file.name);
-      if (!url) throw new Error('فشل الرفع');
-      document.getElementById('prdFullImageUrl').value = url;
-      this.renderMainImagePreview(url);
-      this.showToast('success', 'تم رفع الصورة على Supabase ✅');
-    } catch (e) { this.showToast('error', 'فشل الرفع', e.message); }
-    event.target.value = '';
-  },
-
-  async handleExtraImagesUpload(event) {
-    const files = Array.from(event.target.files || []);
-    if (!files.length) return;
-    this.showToast('info', '⏳', `جاري رفع ${files.length} صورة...`);
-    let success = 0;
-    for (const file of files) {
-      if (!file.type.startsWith('image/')) continue;
-      if (file.size > 5 * 1024 * 1024) continue;
-      try {
-        const url = await this._uploadBlobToSupabase(file, 'products/images', file.name);
-        if (url) { this.state.extraImages.push(url); success++; }
-      } catch (e) { console.warn('Upload failed:', e); }
-    }
-    this.renderExtraImagesPreview();
-    this.showToast(success > 0 ? 'success' : 'error', success > 0 ? 'تم الرفع' : 'فشل', success > 0 ? `${success} صورة على Supabase` : 'لم يتم رفع أي صورة');
-    event.target.value = '';
-  },
-
-  async handleMsdsUpload(event) {
-    const file = event.target.files?.[0];
-    if (!file) return;
-    if (file.size > 20 * 1024 * 1024) return this.showToast('error', 'خطأ', 'حجم الملف يتجاوز 20MB');
-    try {
-      this.showToast('info', '⏳', 'جاري رفع MSDS...');
-      const url = await this._uploadBlobToSupabase(file, 'products/msds', file.name);
-      if (!url) throw new Error('فشل الرفع');
-      document.getElementById('prdFullMsdsUrl').value = url;
-      this.showToast('success', 'تم رفع MSDS ✅');
-    } catch (e) { this.showToast('error', 'فشل الرفع', e.message); }
-    event.target.value = '';
-  },
-
-  async handleSdsUpload(event) {
-    const file = event.target.files?.[0];
-    if (!file) return;
-    if (file.size > 20 * 1024 * 1024) return this.showToast('error', 'خطأ', 'حجم الملف يتجاوز 20MB');
-    try {
-      this.showToast('info', '⏳', 'جاري رفع SDS...');
-      const url = await this._uploadBlobToSupabase(file, 'products/sds', file.name);
-      if (!url) throw new Error('فشل الرفع');
-      document.getElementById('prdFullSdsUrl').value = url;
-      this.showToast('success', 'تم رفع SDS ✅');
-    } catch (e) { this.showToast('error', 'فشل الرفع', e.message); }
-    event.target.value = '';
-  },
-
-  async saveFullProduct() {
-    const btn = document.getElementById('prdFullSaveBtn');
-    const supplierId = document.getElementById('prdFullSupplier').value;
-    const name = document.getElementById('prdFullName').value.trim();
-    
-    if (!supplierId) return this.showToast('warning', 'تنبيه', 'اختر المورد');
-    if (!name) return this.showToast('warning', 'تنبيه', 'اسم المنتج مطلوب');
-    
-    const categoryId = document.getElementById('prdFullCategory').value || null;
-    let categoryName = '';
-    if (categoryId) {
-      const cat = this.state.productCategories.find(c => c.id === categoryId);
-      categoryName = cat?.name || '';
-    }
-    if (!categoryName) {
-      categoryName = document.getElementById('prdFullSubCatText').value.trim() || 'مواد كيماوية';
-    }
-    
-    btn.disabled = true;
-    const oldTxt = btn.textContent;
-    btn.textContent = '⏳ معالجة الصور...';
-    
-    try {
-      // ✅ حمّل وارفع الصور على Supabase
-      const rawImageUrl = document.getElementById('prdFullImageUrl').value.trim();
-      const rawMsdsUrl = document.getElementById('prdFullMsdsUrl').value.trim();
-      const rawSdsUrl = document.getElementById('prdFullSdsUrl').value.trim();
-      
-      // معالجة متوازية
-      const [imageUrl, msdsUrl, sdsUrl, extraImages] = await Promise.all([
-        rawImageUrl ? this.migrateUrlToSupabase(rawImageUrl, 'products/images') : null,
-        rawMsdsUrl ? this.migrateUrlToSupabase(rawMsdsUrl, 'products/msds') : null,
-        rawSdsUrl ? this.migrateUrlToSupabase(rawSdsUrl, 'products/sds') : null,
-        Promise.all(
-          this.state.extraImages
-            .filter(url => url && !url.includes('supabase.co/storage'))
-            .map(url => this.migrateUrlToSupabase(url, 'products/images'))
-        ).then(results => [
-          ...this.state.extraImages.filter(url => url && url.includes('supabase.co/storage')),
-          ...results.filter(Boolean)
-        ])
-      ]);
-      
-      btn.textContent = '⏳ حفظ...';
-      
-      const payload = {
-        supplier_id: supplierId,
-        name,
-        cas_number: document.getElementById('prdFullCas').value.trim() || null,
-        formula: document.getElementById('prdFullFormula').value.trim() || null,
-        category: categoryName,
-        category_id: categoryId,
-        subcategory_id: document.getElementById('prdFullSubcategory').value || null,
-        sub_category: document.getElementById('prdFullSubCatText').value.trim() || null,
-        description: document.getElementById('prdFullDescription').value.trim() || null,
-        price: parseFloat(document.getElementById('prdFullPrice').value) || null,
-        unit: document.getElementById('prdFullUnit').value || 'كجم',
-        quantity_available: document.getElementById('prdFullQuantity').value.trim() || null,
-        min_order_quantity: document.getElementById('prdFullMinOrder').value.trim() || null,
-        stock_status: document.getElementById('prdFullStock').value || 'available',
-        status: document.getElementById('prdFullStatus').value || 'active',
-        purity: document.getElementById('prdFullPurity').value.trim() || null,
-        grade: document.getElementById('prdFullGrade').value.trim() || null,
-        origin_country: document.getElementById('prdFullOrigin').value.trim() || null,
-        packaging: document.getElementById('prdFullPackaging').value.trim() || null,
-        molecular_weight: parseFloat(document.getElementById('prdFullMolecularWeight').value) || null,
-        density: document.getElementById('prdFullDensity').value.trim() || null,
-        melting_point: document.getElementById('prdFullMelting').value.trim() || null,
-        boiling_point: document.getElementById('prdFullBoiling').value.trim() || null,
-        solubility: document.getElementById('prdFullSolubility').value.trim() || null,
-        appearance: document.getElementById('prdFullAppearance').value.trim() || null,
-        hazard_class: document.getElementById('prdFullHazard').value.trim() || null,
-        storage_conditions: document.getElementById('prdFullStorage').value.trim() || null,
-        image_url: imageUrl,
-        images: extraImages.length > 0 ? extraImages : null,
-        msds_url: msdsUrl,
-        sds_url: sdsUrl,
-        views: parseInt(document.getElementById('prdFullViews').value) || 0,
-        views_count: parseInt(document.getElementById('prdFullViewsCount').value) || 0,
-        avg_rating: parseFloat(document.getElementById('prdFullRating').value) || 0,
-        is_featured: document.getElementById('prdFullFeatured').checked,
-        hide_price: document.getElementById('prdFullHidePrice').checked,
-        updated_at: new Date().toISOString()
-      };
-      
-      let error;
-      if (this.state.editingIds.product) {
-        ({ error } = await supabaseClient.from('products').update(payload).eq('id', this.state.editingIds.product));
-      } else {
-        ({ error } = await supabaseClient.from('products').insert(payload));
-      }
+      const { error } = await supabaseClient.from('products').update(payload).eq('id', this.state.editingIds.product);
       if (error) throw error;
-      this.showToast('success', this.state.editingIds.product ? 'تم التحديث ✅' : 'تمت الإضافة ✅', 'تم رفع الصور على Supabase');
-      this.closeModal('productFullModal');
+      this.showToast('success', 'تم الحفظ ✅');
+      this.closeModal('productModal');
       await this.loadProducts();
-      await this.loadNavCounts();
-    } catch (e) {
-      console.error('Save product error:', e);
-      this.showToast('error', 'فشل الحفظ', e.message);
-    } finally {
-      btn.disabled = false;
-      btn.textContent = oldTxt;
-    }
-  },
-
-  /* ═══════════════════════════════════════════════════════
-     CSV IMPORT
-     ═══════════════════════════════════════════════════════ */
-  async openCsvImportModal() {
-    if (!this.state.productSuppliers.length) await this.loadProductSuppliers();
-    
-    document.getElementById('csvFileInput').value = '';
-    document.getElementById('csvSupplierSelect').value = '';
-    document.getElementById('csvUpdateExisting').checked = false;
-    document.getElementById('csvPreviewWrap').style.display = 'none';
-    document.getElementById('csvErrors').innerHTML = '';
-    document.getElementById('csvImportBtn').disabled = true;
-    this.state.csvParsedData = [];
-    this.state.csvAllColumns = [];
-    this.state.csvVisibleColumns = new Set();
-    
-    const fileInput = document.getElementById('csvFileInput');
-    if (!fileInput.dataset.listenerAttached) {
-      fileInput.addEventListener('change', (e) => this.handleCsvFile(e));
-      fileInput.dataset.listenerAttached = 'true';
-    }
-    
-    this.openModal('csvImportModal');
-  },
-
-  async handleCsvFile(event) {
-    const file = event.target.files?.[0];
-    if (!file) return;
-    if (!file.name.toLowerCase().endsWith('.csv') && !file.name.toLowerCase().endsWith('.txt')) {
-      return this.showToast('error', 'خطأ', 'الملف يجب أن يكون CSV');
-    }
-    try {
-      const text = await file.text();
-      const rows = this.parseCsv(text);
-      if (!rows.length) return this.showToast('error', 'خطأ', 'الملف فارغ');
-      
-      this.state.csvParsedData = rows;
-      
-      const allCols = new Set();
-      rows.forEach(r => Object.keys(r).forEach(k => allCols.add(k)));
-      this.state.csvAllColumns = Array.from(allCols);
-      this.state.csvVisibleColumns = new Set(this.state.csvAllColumns);
-      
-      this.renderCsvColumnSelector();
-      this.renderCsvPreview();
-      document.getElementById('csvPreviewWrap').style.display = 'block';
-      document.getElementById('csvImportBtn').disabled = false;
-      this.showToast('success', 'تم القراءة ✅', `${rows.length} منتج فعلي`);
-    } catch (e) {
-      console.error('CSV parse error:', e);
-      this.showToast('error', 'خطأ في القراءة', e.message);
-    }
-  },
-
-  renderCsvColumnSelector() {
-    const sel = document.getElementById('csvColSelector');
-    sel.innerHTML = this.state.csvAllColumns.map(col => 
-      `<label class="col-checkbox ${this.state.csvVisibleColumns.has(col) ? 'checked' : ''}">
-        <input type="checkbox" ${this.state.csvVisibleColumns.has(col) ? 'checked' : ''} 
-               onchange="App.toggleCsvColumn('${this.escAttr(col)}', this.checked)">
-        ${this.esc(col)}
-      </label>`
-    ).join('');
-  },
-
-  toggleCsvColumn(col, checked) {
-    if (checked) this.state.csvVisibleColumns.add(col);
-    else this.state.csvVisibleColumns.delete(col);
-    this.renderCsvColumnSelector();
-    this.renderCsvPreview();
-  },
-
-  selectAllPreviewCols() {
-    this.state.csvVisibleColumns = new Set(this.state.csvAllColumns);
-    this.renderCsvColumnSelector();
-    this.renderCsvPreview();
-  },
-
-  selectNonePreviewCols() {
-    this.state.csvVisibleColumns = new Set();
-    this.renderCsvColumnSelector();
-    this.renderCsvPreview();
-  },
-
-  parseCsv(text) {
-    if (!text || typeof text !== 'string') return [];
-    text = text.replace(/^\ufeff/, '');
-    
-    const rows = [];
-    let cur = '';
-    let row = [];
-    let inQuotes = false;
-    let i = 0;
-    
-    while (i < text.length) {
-      const c = text[i];
-      const next = text[i + 1];
-      
-      if (inQuotes) {
-        if (c === '"' && next === '"') { cur += '"'; i += 2; continue; }
-        else if (c === '"') { inQuotes = false; }
-        else { cur += c; }
-      } else {
-        if (c === '"') { inQuotes = true; }
-        else if (c === ',') { row.push(cur); cur = ''; }
-        else if (c === '\n' || (c === '\r' && next === '\n')) {
-          row.push(cur);
-          if (row.some(v => v.trim())) rows.push([...row]);
-          row = []; cur = '';
-          if (c === '\r') i++;
-        } else if (c === '\r') {
-          // تجاهل
-        } else { cur += c; }
-      }
-      i++;
-    }
-    
-    if (cur || row.length) {
-      row.push(cur);
-      if (row.some(v => v.trim())) rows.push(row);
-    }
-    
-    if (rows.length < 2) return [];
-    
-    const headers = rows[0].map(h => h.trim().toLowerCase().replace(/^\ufeff/, '').replace(/\s+/g, '_'));
-    const result = [];
-    
-    for (let r = 1; r < rows.length; r++) {
-      const values = rows[r];
-      if (!values.some(v => v.trim())) continue;
-      const obj = {};
-      headers.forEach((h, idx) => {
-        obj[h] = (values[idx] || '').trim();
-      });
-      if (obj.name) result.push(obj);
-    }
-    
-    console.log(`📊 CSV Parser: ${rows.length - 1} صف خام → ${result.length} منتج فعلي`);
-    return result;
-  },
-
-  renderCsvPreview() {
-    const wrap = document.getElementById('csvPreviewTable');
-    const rows = this.state.csvParsedData;
-    document.getElementById('csvPreviewCount').textContent = rows.length;
-    
-    const visibleCols = this.state.csvAllColumns.filter(c => this.state.csvVisibleColumns.has(c));
-    if (!visibleCols.length) {
-      wrap.querySelector('thead').innerHTML = '<tr><th>لا توجد أعمدة محددة</th></tr>';
-      wrap.querySelector('tbody').innerHTML = '<tr><td>اختر أعمدة للعرض</td></tr>';
-      return;
-    }
-    
-    wrap.querySelector('thead').innerHTML = '<tr>' + visibleCols.map(h => `<th>${this.esc(h)}</th>`).join('') + '</tr>';
-    
-    const previewRows = rows.slice(0, 100);
-    wrap.querySelector('tbody').innerHTML = previewRows.map(r => 
-      '<tr>' + visibleCols.map(h => {
-        let v = r[h] || '';
-        const isLongText = v.length > 60;
-        const isUrl = /^https?:\/\//i.test(v);
-        
-        if (isUrl) {
-          const isImage = /\.(jpg|jpeg|png|gif|webp|svg|bmp)/i.test(v) || v.includes('drive.google.com');
-          if (isImage) {
-            const converted = convertGoogleDriveUrl(v);
-            return `<td><img src="${this.esc(converted)}" style="width:50px; height:50px; object-fit:cover; border-radius:6px; border:1px solid var(--c-border)" onerror="this.outerHTML='<span class=\\'badge badge-danger\\'>❌</span>'"><br><a href="${this.esc(v)}" target="_blank" style="font-size:10px">🔗</a></td>`;
-          }
-          return `<td><a href="${this.esc(v)}" target="_blank" class="badge badge-info">🔗 ملف</a></td>`;
-        }
-        
-        if (isLongText) {
-          const escaped = this.esc(v);
-          return `<td class="wrap" title="${escaped}">
-            <div style="max-height:80px; overflow-y:auto; font-size:10.5px; line-height:1.4">${this.esc(v.slice(0, 100)).replace(/\n/g, '<br>')}${v.length > 100 ? '...' : ''}</div>
-          </td>`;
-        }
-        
-        return `<td title="${this.esc(v)}">${this.esc(v.slice(0, 50))}${v.length > 50 ? '...' : ''}</td>`;
-      }).join('') + '</tr>'
-    ).join('');
-    
-    if (rows.length > 100) {
-      wrap.querySelector('tbody').innerHTML += `<tr><td colspan="${visibleCols.length}" style="text-align:center; padding:15px; background:var(--c-surface-2); font-weight:700">📌 يتم عرض أول 100 صف فقط. الإجمالي: ${rows.length}</td></tr>`;
-    }
-    
-    const errors = [];
-    rows.forEach((r, i) => {
-      if (!r.name) errors.push(`صف ${i + 2}: اسم المنتج مفقود`);
-    });
-    
-    const errWrap = document.getElementById('csvErrors');
-    if (errors.length) {
-      errWrap.innerHTML = `<div class="info-box warning" style="margin-bottom:10px">
-        <strong>⚠️ ${errors.length} تنبيه:</strong>
-        <ul style="margin-top:6px; margin-right:20px; font-size:12px">
-          ${errors.slice(0, 10).map(e => `<li>${this.esc(e)}</li>`).join('')}
-          ${errors.length > 10 ? `<li>... و${errors.length - 10} أخرى</li>` : ''}
-        </ul>
-      </div>`;
-    } else {
-      errWrap.innerHTML = '<div class="info-box green" style="margin-bottom:10px">✅ لا توجد أخطاء - جاهز للاستيراد</div>';
-    }
-  },
-
-  downloadCsvTemplate() {
-    const headers = [
-      'name', 'cas_number', 'category', 'sub_category', 'description',
-      'price', 'unit', 'min_order_quantity', 'quantity_available',
-      'purity', 'grade', 'packaging', 'origin_country',
-      'formula', 'molecular_weight', 'density', 'melting_point',
-      'boiling_point', 'solubility', 'appearance', 'hazard_class',
-      'storage_conditions', 'image_url', 'msds_url', 'sds_url',
-      'status', 'stock_status', 'is_featured', 'hide_price'
-    ];
-    
-    const exampleDescription = `صودا كاوية نقية 99% للاستخدام الصناعي
-تُستخدم في:
-- التنظيف العميق
-- صناعة الصابون والمنظفات
-- معالجة المياه
-- صناعة الورق والنسيج`;
-    
-    const example = [
-      'صودا كاوية 99%',
-      '1310-73-2',
-      'مواد قلوية',
-      'هيدروكسيدات',
-      exampleDescription,
-      '25.50', 'كجم', '50 كجم', '5000 كجم',
-      '99%', 'Technical', 'أكياس 25 كجم', 'مصر',
-      'NaOH', '40.00', '2.13 g/cm³', '318°C', '1390°C',
-      'Soluble in water', 'White solid', '8 - Corrosive',
-      'مكان جاف بعيد عن الرطوبة',
-      'https://drive.google.com/file/d/YOUR_FILE_ID/view',
-      'https://drive.google.com/file/d/MSDS_FILE_ID/view',
-      '',
-      'active', 'available', 'false', 'false'
-    ];
-    
-    const escapeCSV = (v) => {
-      const str = String(v ?? '');
-      if (str.includes(',') || str.includes('\n') || str.includes('\r') || str.includes('"')) {
-        return '"' + str.replace(/"/g, '""') + '"';
-      }
-      return str;
-    };
-    
-    const lines = [
-      headers.map(escapeCSV).join(','),
-      example.map(escapeCSV).join(',')
-    ];
-    
-    const csv = '\ufeff' + lines.join('\r\n');
-    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-    const link = document.createElement('a');
-    link.href = URL.createObjectURL(blob);
-    link.download = 'chemato-products-template.csv';
-    link.click();
-    URL.revokeObjectURL(link.href);
-    this.showToast('success', 'تم تحميل النموذج ✅');
-  },
-
-  downloadPreviewCsv() {
-    if (!this.state.csvParsedData.length) return;
-    const rows = this.state.csvParsedData;
-    const headers = this.state.csvAllColumns;
-    
-    const escapeCSV = (v) => {
-      const str = String(v ?? '');
-      if (str.includes(',') || str.includes('\n') || str.includes('\r') || str.includes('"')) {
-        return '"' + str.replace(/"/g, '""') + '"';
-      }
-      return str;
-    };
-    
-    const csv = '\ufeff' + [headers.map(escapeCSV).join(',')].concat(
-      rows.map(r => headers.map(h => escapeCSV(r[h])).join(','))
-    ).join('\r\n');
-    
-    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-    const link = document.createElement('a');
-    link.href = URL.createObjectURL(blob);
-    link.download = `preview-${Date.now()}.csv`;
-    link.click();
-    URL.revokeObjectURL(link.href);
-  },
-
-  async executeCsvImport() {
-    const btn = document.getElementById('csvImportBtn');
-    const supplierId = document.getElementById('csvSupplierSelect').value;
-    const updateExisting = document.getElementById('csvUpdateExisting').checked;
-    const rows = this.state.csvParsedData;
-    
-    if (!supplierId) return this.showToast('warning', 'تنبيه', 'اختر المورد');
-    if (!rows.length) return this.showToast('warning', 'تنبيه', 'لا توجد بيانات');
-    
-    const oldTxt = btn.textContent;
-    btn.disabled = true;
-    btn.textContent = '⏳ جاري الاستيراد...';
-    
-    const total = rows.length;
-    let success = 0, updated = 0, failed = 0, imagesMigrated = 0;
-    const errors = [];
-    
-    // Progress UI
-    const progressWrap = document.createElement('div');
-    progressWrap.className = 'migration-progress';
-    progressWrap.id = 'csvImportProgress';
-    progressWrap.innerHTML = `
-      <div class="title">📤 جاري الاستيراد ورفع الصور على Supabase...</div>
-      <div class="bar"><div class="bar-fill" id="csvProgressBar"></div></div>
-      <div class="text" id="csvProgressText">0 / ${total}</div>
-      <div class="stats">
-        <div class="stat"><span style="color:var(--c-accent)">✅</span> <span id="csvSuccess">0</span></div>
-        <div class="stat"><span style="color:var(--c-primary-500)">🔄</span> <span id="csvUpdated">0</span></div>
-        <div class="stat"><span style="color:var(--c-purple)">🖼️</span> <span id="csvImages">0</span></div>
-        <div class="stat"><span style="color:var(--c-danger)">❌</span> <span id="csvFailed">0</span></div>
-      </div>
-    `;
-    document.body.appendChild(progressWrap);
-    
-    for (let i = 0; i < rows.length; i++) {
-      const r = rows[i];
-      
-      const percent = Math.round(((i + 1) / total) * 100);
-      const bar = document.getElementById('csvProgressBar');
-      const txt = document.getElementById('csvProgressText');
-      if (bar) bar.style.width = percent + '%';
-      if (txt) txt.textContent = `${i + 1} / ${total} - ${(r.name || '').slice(0, 30)}`;
-      const sucEl = document.getElementById('csvSuccess');
-      const updEl = document.getElementById('csvUpdated');
-      const imgEl = document.getElementById('csvImages');
-      const failEl = document.getElementById('csvFailed');
-      if (sucEl) sucEl.textContent = success;
-      if (updEl) updEl.textContent = updated;
-      if (imgEl) imgEl.textContent = imagesMigrated;
-      if (failEl) failEl.textContent = failed;
-      
-      if (!r.name) { failed++; errors.push(`صف ${i + 2}: اسم مفقود`); continue; }
-      
-      try {
-        const priceNum = parseFloat(r.price);
-        
-        // ✅ حمّل وارفع الصور
-        let imageUrl = null, msdsUrl = null, sdsUrl = null;
-        
-        try {
-          if (r.image_url && r.image_url.trim()) {
-            const before = r.image_url;
-            imageUrl = await this.migrateUrlToSupabase(r.image_url, 'products/images');
-            if (imageUrl && imageUrl.includes('supabase.co/storage') && !before.includes('supabase.co/storage')) {
-              imagesMigrated++;
-            }
-          }
-          if (r.msds_url && r.msds_url.trim()) {
-            msdsUrl = await this.migrateUrlToSupabase(r.msds_url, 'products/msds');
-          }
-          if (r.sds_url && r.sds_url.trim()) {
-            sdsUrl = await this.migrateUrlToSupabase(r.sds_url, 'products/sds');
-          }
-        } catch (imgErr) {
-          console.warn(`⚠️ فشل رفع صورة ${r.name}:`, imgErr.message);
-          imageUrl = r.image_url ? convertGoogleDriveUrl(r.image_url) : null;
-          msdsUrl = r.msds_url ? convertGoogleDriveUrl(r.msds_url) : null;
-          sdsUrl = r.sds_url ? convertGoogleDriveUrl(r.sds_url) : null;
-        }
-        
-        const payload = {
-          supplier_id: supplierId,
-          name: r.name,
-          cas_number: r.cas_number || null,
-          category: r.category || 'مواد كيماوية',
-          sub_category: r.sub_category || null,
-          description: r.description ? r.description.trim() : null,
-          price: !isNaN(priceNum) && priceNum > 0 ? priceNum : null,
-          unit: r.unit || 'كجم',
-          min_order_quantity: r.min_order_quantity || null,
-          quantity_available: r.quantity_available || null,
-          purity: r.purity || null,
-          grade: r.grade || null,
-          packaging: r.packaging || null,
-          origin_country: r.origin_country || null,
-          formula: r.formula || null,
-          molecular_weight: !isNaN(parseFloat(r.molecular_weight)) ? parseFloat(r.molecular_weight) : null,
-          density: r.density || null,
-          melting_point: r.melting_point || null,
-          boiling_point: r.boiling_point || null,
-          solubility: r.solubility || null,
-          appearance: r.appearance || null,
-          hazard_class: r.hazard_class || null,
-          storage_conditions: r.storage_conditions || null,
-          image_url: imageUrl,
-          msds_url: msdsUrl,
-          sds_url: sdsUrl,
-          status: ['active', 'hidden', 'sold'].includes(r.status) ? r.status : 'active',
-          stock_status: ['available', 'limited', 'out_of_stock', 'discontinued'].includes(r.stock_status) ? r.stock_status : 'available',
-          is_featured: r.is_featured === 'true' || r.is_featured === '1',
-          hide_price: r.hide_price === 'true' || r.hide_price === '1',
-          updated_at: new Date().toISOString()
-        };
-        
-        if (updateExisting && r.cas_number) {
-          const { data: existing } = await supabaseClient.from('products')
-            .select('id').eq('supplier_id', supplierId)
-            .eq('cas_number', r.cas_number).eq('name', r.name).maybeSingle();
-          if (existing?.id) {
-            const { error } = await supabaseClient.from('products').update(payload).eq('id', existing.id);
-            if (error) throw error;
-            updated++;
-            continue;
-          }
-        }
-        
-        const { error } = await supabaseClient.from('products').insert(payload);
-        if (error) throw error;
-        success++;
-      } catch (e) {
-        failed++;
-        errors.push(`صف ${i + 2}: ${e.message}`);
-      }
-      
-      if (i % 3 === 0) await new Promise(r => setTimeout(r, 30));
-    }
-    
-    progressWrap.remove();
-    btn.disabled = false;
-    btn.textContent = oldTxt;
-    
-    this.showToast(success + updated > 0 ? 'success' : 'error', 'تم الاستيراد', 
-      `✅ ${success} مضاف • 🔄 ${updated} محدّث • 🖼️ ${imagesMigrated} صورة على Supabase • ❌ ${failed} فشل`);
-    
-    if (errors.length) {
-      document.getElementById('csvErrors').innerHTML = `<div class="info-box warning" style="margin-bottom:10px">
-        <strong>⚠️ أخطاء (${errors.length}):</strong>
-        <ul style="margin-top:6px; margin-right:20px; font-size:12px; max-height:150px; overflow:auto">
-          ${errors.slice(0, 30).map(e => `<li>${this.esc(e)}</li>`).join('')}
-        </ul>
-      </div>`;
-    } else {
-      setTimeout(() => this.closeModal('csvImportModal'), 1500);
-    }
-    
-    await this.loadProducts();
-    await this.loadNavCounts();
+    } catch (e) { this.showToast('error', 'فشل', e.message); }
   },
 
   /* ═══════════ RFQs ═══════════ */
@@ -3444,14 +1843,14 @@ const App = {
     wrap.innerHTML = '<div class="loader"><div class="spinner"></div></div>';
     try {
       const search = (document.getElementById('rfqSearch')?.value || '').trim();
-      const status = (document.getElementById('rfqStatusFilter')?.value || '').trim();
-      const data = await this.fetchAllData('purchase_requests', '*', (q) => {
-        if (status) q = q.eq('status', status);
-        if (search) q = q.ilike('product_name', `%${search}%`);
-        return q;
-      }, { column: 'created_at', ascending: false });
+      const status = document.getElementById('rfqStatusFilter')?.value || '';
+      let q = supabaseClient.from('purchase_requests').select('*').order('created_at', { ascending: false }).limit(300);
+      if (status) q = q.eq('status', status);
+      if (search) q = q.ilike('product_name', `%${search}%`);
+      const { data, error } = await q;
+      if (error) throw error;
       this.state.rfqs = data || [];
-      document.getElementById('navCountRfqs').textContent = data.length;
+      document.getElementById('navCountRfqs').textContent = data?.length || 0;
       this.renderRfqs();
     } catch (e) { wrap.innerHTML = `<div class="empty-state"><span class="emoji">⚠️</span><h3>خطأ</h3><p>${e.message}</p></div>`; }
   },
@@ -3491,12 +1890,13 @@ const App = {
     } catch (e) { this.showToast('error', 'خطأ', e.message); await this.loadRfqs(); }
   },
 
-  /* ═══════════ OFFERS & QUOTES ═══════════ */
+  /* ═══════════ OFFERS + QUOTES ═══════════ */
   async loadOffers() {
     const wrap = document.getElementById('offersList');
     wrap.innerHTML = '<div class="loader"><div class="spinner"></div></div>';
     try {
-      const data = await this.fetchAllData('offers', '*', null, { column: 'created_at', ascending: false });
+      const { data, error } = await supabaseClient.from('offers').select('*').order('created_at', { ascending: false }).limit(200);
+      if (error) throw error;
       this.state.offers = data || [];
       this.renderOffers();
     } catch (e) { wrap.innerHTML = `<div class="empty-state"><span class="emoji">⚠️</span><h3>خطأ</h3><p>${e.message}</p></div>`; }
@@ -3523,7 +1923,8 @@ const App = {
     const wrap = document.getElementById('quotesList');
     wrap.innerHTML = '<div class="loader"><div class="spinner"></div></div>';
     try {
-      const data = await this.fetchAllData('quotes', '*', null, { column: 'created_at', ascending: false });
+      const { data, error } = await supabaseClient.from('quotes').select('*').order('created_at', { ascending: false }).limit(200);
+      if (error) throw error;
       this.state.quotes = data || [];
       this.renderQuotes();
     } catch (e) { wrap.innerHTML = `<div class="empty-state"><span class="emoji">⚠️</span><h3>خطأ</h3><p>${e.message}</p></div>`; }
@@ -3551,7 +1952,7 @@ const App = {
     const wrap = document.getElementById('chatSidebar');
     wrap.innerHTML = '<div class="loader"><div class="spinner"></div></div>';
     try {
-      const { data, error } = await supabaseClient.from('messages').select('*').order('created_at', { ascending: false }).limit(1000);
+      const { data, error } = await supabaseClient.from('messages').select('*').order('created_at', { ascending: false }).limit(500);
       if (error) throw error;
       this.state.messages = data || [];
       this.renderChatSidebar();
@@ -3610,10 +2011,10 @@ const App = {
     wrap.innerHTML = '<div class="loader"><div class="spinner"></div></div>';
     try {
       const type = document.getElementById('contactTypeFilter')?.value || '';
-      const data = await this.fetchAllData('supplier_contacts', '*', (q) => {
-        if (type) q = q.eq('contact_type', type);
-        return q;
-      }, { column: 'contact_date', ascending: false });
+      let q = supabaseClient.from('supplier_contacts').select('*').order('contact_date', { ascending: false }).limit(300);
+      if (type) q = q.eq('contact_type', type);
+      const { data, error } = await q;
+      if (error) throw error;
       this.state.contacts = data || [];
       this.renderContacts();
     } catch (e) { wrap.innerHTML = `<div class="empty-state"><span class="emoji">⚠️</span><h3>خطأ</h3><p>${e.message}</p></div>`; }
@@ -3622,9 +2023,9 @@ const App = {
   renderContacts() {
     const wrap = document.getElementById('contactsList');
     if (!this.state.contacts.length) return wrap.innerHTML = `<div class="empty-state"><span class="emoji">📞</span><h3>لا يوجد تفاعلات</h3></div>`;
-    const tb = { view: 'badge-info', whatsapp: 'badge-success', chat: 'badge-purple', phone: 'badge-info', inquiry: 'badge-warning', request_quote: 'badge-warning' };
+    const tb = { view: 'badge-info', whatsapp: 'badge-success', chat: 'badge-purple', phone: 'badge-info', inquiry: 'badge-warning', request_quote: 'badge-warning', email: 'badge-info' };
     wrap.innerHTML = `<div class="table-wrap"><table>
-      <thead><tr><th>النوع</th><th>المورد</th><th>المشتري</th><th>بيانات</th><th>التاريخ</th></tr></thead>
+      <thead><tr><th>النوع</th><th>المورد/الشخص</th><th>المشتري</th><th>بيانات</th><th>التاريخ</th></tr></thead>
       <tbody>${this.state.contacts.map(c => `<tr>
         <td><span class="badge ${tb[c.contact_type] || 'badge-gray'}">${c.contact_type}</span></td>
         <td>${this.userChip(c.supplier_id)}</td>
@@ -3640,7 +2041,8 @@ const App = {
     const wrap = document.getElementById('notificationsList');
     wrap.innerHTML = '<div class="loader"><div class="spinner"></div></div>';
     try {
-      const data = await this.fetchAllData('notifications', '*', null, { column: 'created_at', ascending: false });
+      const { data, error } = await supabaseClient.from('notifications').select('*').order('created_at', { ascending: false }).limit(300);
+      if (error) throw error;
       this.state.notifications = data || [];
       this.renderNotifications();
     } catch (e) { wrap.innerHTML = `<div class="empty-state"><span class="emoji">⚠️</span><h3>خطأ</h3><p>${e.message}</p></div>`; }
@@ -3668,7 +2070,8 @@ const App = {
     const wrap = document.getElementById('reviewsList');
     wrap.innerHTML = '<div class="loader"><div class="spinner"></div></div>';
     try {
-      const data = await this.fetchAllData('reviews', '*', null, { column: 'created_at', ascending: false });
+      const { data, error } = await supabaseClient.from('reviews').select('*').order('created_at', { ascending: false }).limit(200);
+      if (error) throw error;
       this.state.reviews = data || [];
       this.renderReviews();
     } catch (e) { wrap.innerHTML = `<div class="empty-state"><span class="emoji">⚠️</span><h3>خطأ</h3><p>${e.message}</p></div>`; }
@@ -3694,7 +2097,8 @@ const App = {
     const wrap = document.getElementById('ratingsList');
     wrap.innerHTML = '<div class="loader"><div class="spinner"></div></div>';
     try {
-      const data = await this.fetchAllData('supplier_ratings', '*', null, { column: 'created_at', ascending: false });
+      const { data, error } = await supabaseClient.from('supplier_ratings').select('*').order('created_at', { ascending: false }).limit(200);
+      if (error) throw error;
       this.state.ratings = data || [];
       this.renderRatings();
     } catch (e) { wrap.innerHTML = `<div class="empty-state"><span class="emoji">⚠️</span><h3>خطأ</h3><p>${e.message}</p></div>`; }
@@ -3723,7 +2127,8 @@ const App = {
     const wrap = document.getElementById('followsList');
     wrap.innerHTML = '<div class="loader"><div class="spinner"></div></div>';
     try {
-      const data = await this.fetchAllData('follows', '*', null, { column: 'created_at', ascending: false });
+      const { data, error } = await supabaseClient.from('follows').select('*').order('created_at', { ascending: false }).limit(300);
+      if (error) throw error;
       this.state.follows = data || [];
       this.renderFollows();
     } catch (e) { wrap.innerHTML = `<div class="empty-state"><span class="emoji">⚠️</span><h3>خطأ</h3><p>${e.message}</p></div>`; }
@@ -3750,7 +2155,8 @@ const App = {
     const wrap = document.getElementById('favoritesList');
     wrap.innerHTML = '<div class="loader"><div class="spinner"></div></div>';
     try {
-      const data = await this.fetchAllData('favorites', '*', null, { column: 'created_at', ascending: false });
+      const { data, error } = await supabaseClient.from('favorites').select('*').order('created_at', { ascending: false }).limit(300);
+      if (error) throw error;
       this.state.favorites = data || [];
       this.renderFavorites();
     } catch (e) { wrap.innerHTML = `<div class="empty-state"><span class="emoji">⚠️</span><h3>خطأ</h3><p>${e.message}</p></div>`; }
@@ -3801,7 +2207,7 @@ const App = {
     const wrap = document.getElementById('subcatsList');
     wrap.innerHTML = '<div class="loader"><div class="spinner"></div></div>';
     try {
-      const { data, error } = await supabaseClient.from('subcategories').select('*').limit(1000);
+      const { data, error } = await supabaseClient.from('subcategories').select('*').limit(500);
       if (error) throw error;
       this.state.subcategories = data || [];
       this.renderSubcategories();
@@ -3828,10 +2234,10 @@ const App = {
     wrap.innerHTML = '<div class="loader"><div class="spinner"></div></div>';
     try {
       const type = document.getElementById('eventTypeFilter')?.value || '';
-      const data = await this.fetchAllData('analytics_events', '*', (q) => {
-        if (type) q = q.eq('event_type', type);
-        return q;
-      }, { column: 'created_at', ascending: false });
+      let q = supabaseClient.from('analytics_events').select('*').order('created_at', { ascending: false }).limit(300);
+      if (type) q = q.eq('event_type', type);
+      const { data, error } = await q;
+      if (error) throw error;
       this.state.analytics = data || [];
 
       const types = ['view', 'whatsapp', 'rfq', 'quote_sent', 'search', 'order'];
@@ -3891,7 +2297,7 @@ const App = {
 
       sw.innerHTML = `
         <div class="stat-card"><div class="stat-icon blue">🌐</div><div class="stat-info"><div class="stat-value">${list.length.toLocaleString('ar-EG')}</div><div class="stat-label">إجمالي الجلسات</div></div></div>
-        <div class="stat-card"><div class="stat-icon green">👤</div><div class="stat-info"><div class="stat-value">${guests.toLocaleString('ar-EG')}</div><div class="stat-label">زوار</div></div></div>
+        <div class="stat-card"><div class="stat-icon green">👤</div><div class="stat-info"><div class="stat-value">${guests.toLocaleString('ar-EG')}</div><div class="stat-label">زوار (بدون حساب)</div></div></div>
         <div class="stat-card"><div class="stat-icon purple">✅</div><div class="stat-info"><div class="stat-value">${logged.toLocaleString('ar-EG')}</div><div class="stat-label">مسجلين</div></div></div>
         <div class="stat-card"><div class="stat-icon orange">📈</div><div class="stat-info"><div class="stat-value">${this.state.visitors.length.toLocaleString('ar-EG')}</div><div class="stat-label">إجمالي الأحداث</div></div></div>
       `;
@@ -3950,14 +2356,10 @@ const App = {
     el.className = `toast ${type}`;
     el.innerHTML = `<div class="toast-icon">${icons[type] || 'ℹ️'}</div><div class="toast-content"><div class="toast-title">${this.esc(title)}</div>${desc ? `<div class="toast-desc">${this.esc(desc)}</div>` : ''}</div>`;
     container.appendChild(el);
-    setTimeout(() => { el.style.transition = 'opacity .3s'; el.style.opacity = '0'; setTimeout(() => el.remove(), 300); }, 4000);
+    setTimeout(() => { el.style.transition = 'opacity .3s'; el.style.opacity = '0'; setTimeout(() => el.remove(), 300); }, 3500);
   },
 
-  esc(s) { 
-    if (s == null) return ''; 
-    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;'); 
-  },
-
+  esc(s) { if (s == null) return ''; return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;'); },
   escAttr(s) { return this.esc(s).replace(/'/g, "\\'"); },
 
   fmtDate(iso, withTime = false) {
@@ -3989,48 +2391,24 @@ const App = {
     return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;
   },
 
-  initials(n) { 
-    if (!n) return '?'; 
-    const p = String(n).trim().split(/\s+/); 
-    return (p[0]?.[0] || '') + (p[1]?.[0] || ''); 
-  }
+  initials(n) { if (!n) return '?'; const p = String(n).trim().split(/\s+/); return (p[0]?.[0] || '') + (p[1]?.[0] || ''); }
 };
 
-/* ═══════════ EVENT LISTENERS ═══════════ */
 document.addEventListener('DOMContentLoaded', () => {
   App.init();
-  
   const ti = document.getElementById('artTitle'), si = document.getElementById('artSlug');
   ti?.addEventListener('blur', () => { if (!si.value && ti.value) si.value = App.slugify(ti.value); });
 
-  document.getElementById('prdFullCategory')?.addEventListener('change', (e) => {
-    App.updateSubcategorySelect(e.target.value);
-  });
-
   let t1, t2, t3;
-  
-  document.getElementById('prodSearch')?.addEventListener('input', (e) => {
-    clearTimeout(t1);
-    t1 = setTimeout(() => {
-      App.state.productFilters.search = e.target.value.trim();
-      App.loadProducts();
-    }, 400);
-  });
-  
-  document.getElementById('prodSupplierFilter')?.addEventListener('change', (e) => { App.state.productFilters.supplier = e.target.value; App.loadProducts(); });
-  document.getElementById('prodCategoryFilter')?.addEventListener('change', (e) => { App.state.productFilters.category = e.target.value; App.loadProducts(); });
-  document.getElementById('prodStatusFilter')?.addEventListener('change', (e) => { App.state.productFilters.status = e.target.value; App.loadProducts(); });
-  document.getElementById('prodFeaturedFilter')?.addEventListener('change', (e) => { App.state.productFilters.featured = e.target.value; App.loadProducts(); });
-  document.getElementById('prodStockFilter')?.addEventListener('change', (e) => { App.state.productFilters.stock = e.target.value; App.loadProducts(); });
-
+  document.getElementById('prodSearch')?.addEventListener('input', () => { clearTimeout(t1); t1 = setTimeout(() => App.loadProducts(), 400); });
+  document.getElementById('prodStatusFilter')?.addEventListener('change', () => App.loadProducts());
+  document.getElementById('prodFeaturedFilter')?.addEventListener('change', () => App.loadProducts());
   document.getElementById('userSearch')?.addEventListener('input', () => { clearTimeout(t2); t2 = setTimeout(() => App.loadUsers(), 400); });
   document.getElementById('userTypeFilter')?.addEventListener('change', () => App.loadUsers());
   document.getElementById('userVerifiedFilter')?.addEventListener('change', () => App.loadUsers());
   document.getElementById('userSuspendedFilter')?.addEventListener('change', () => App.loadUsers());
-  
   document.getElementById('rfqSearch')?.addEventListener('input', () => { clearTimeout(t3); t3 = setTimeout(() => App.loadRfqs(), 400); });
   document.getElementById('rfqStatusFilter')?.addEventListener('change', () => App.loadRfqs());
-  
   document.getElementById('contactTypeFilter')?.addEventListener('change', () => App.loadContacts());
   document.getElementById('eventTypeFilter')?.addEventListener('change', () => App.loadAnalytics());
 });
